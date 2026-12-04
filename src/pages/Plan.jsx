@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import PageBanner from '../components/PageBanner.jsx'
 import SpeakButton from '../components/SpeakButton.jsx'
 import { areasFor, defaultDuties, drillReminder, evacSummary, hazardsFor, homesFor, languagesFor } from '../data/plan.js'
@@ -30,13 +30,20 @@ export default function Plan() {
   const LANGUAGES = languagesFor(locale)
   const [form, setForm] = useLocalStorage('noah-ark-plan', INITIAL)
   const [step, setStep] = useState(form.generated ? 4 : 1)
+  const areaId = AREAS.some((item) => item.id === form.area) ? form.area : 'hk-urban'
+  const plan = areaId === form.area ? form : { ...form, area: areaId }
 
-  const area = AREAS.find((item) => item.id === form.area)
-  const home = HOME_TYPES.find((item) => item.id === form.homeType)
-  const language = LANGUAGES.find((item) => item.id === form.language)
-  const evac = useMemo(() => evacSummary(form, locale), [form, locale])
-  const drills = useMemo(() => drillReminder(form, locale), [form, locale])
-  const duties = useMemo(() => defaultDuties(form, locale), [form, locale])
+  useEffect(() => {
+    if (form.area === areaId) return
+    setForm((prev) => (prev.area === areaId ? prev : { ...prev, area: areaId }))
+  }, [form.area, areaId, setForm])
+
+  const area = AREAS.find((item) => item.id === plan.area)
+  const home = HOME_TYPES.find((item) => item.id === plan.homeType)
+  const language = LANGUAGES.find((item) => item.id === plan.language)
+  const evac = useMemo(() => evacSummary(plan, locale), [plan, locale])
+  const drills = useMemo(() => drillReminder(plan, locale), [plan, locale])
+  const duties = useMemo(() => defaultDuties(plan, locale), [plan, locale])
 
   const update = (patch) => setForm((prev) => ({ ...prev, ...patch, generated: false }))
 
@@ -81,7 +88,7 @@ export default function Plan() {
         <form className="stack" style={{ maxWidth: '40rem' }} onSubmit={(e) => { e.preventDefault(); setStep(2) }}>
           <div>
             <label htmlFor="area">{t('居住地區', 'Where you live')}</label>
-            <select id="area" value={form.area} onChange={(e) => update({ area: e.target.value, hazards: AREAS.find((a) => a.id === e.target.value)?.hazards?.length ? AREAS.find((a) => a.id === e.target.value).hazards : form.hazards })}>
+            <select id="area" value={plan.area} onChange={(e) => update({ area: e.target.value, hazards: AREAS.find((a) => a.id === e.target.value)?.hazards?.length ? AREAS.find((a) => a.id === e.target.value).hazards : form.hazards })}>
               {AREAS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
             </select>
             {area && <p className="hint">{area.hint}</p>}

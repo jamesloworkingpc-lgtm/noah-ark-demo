@@ -1,3 +1,39 @@
+import { useId } from 'react'
+
+export function FlagHk({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 60 40" aria-hidden="true">
+      <rect width="60" height="40" fill="#DE2910" />
+      <g fill="#fff" transform="translate(30 20)">
+        {[0, 72, 144, 216, 288].map((deg) => (
+          <ellipse key={deg} cx="0" cy="-6.4" rx="3.5" ry="5.2" transform={`rotate(${deg})`} />
+        ))}
+        <circle r="2.3" fill="#DE2910" />
+      </g>
+    </svg>
+  )
+}
+
+export function FlagUk({ className }) {
+  const clip = `uk-flag-${useId().replace(/:/g, '')}`
+  return (
+    <svg className={className} viewBox="0 0 60 40" aria-hidden="true">
+      <defs>
+        <clipPath id={clip}>
+          <rect width="60" height="40" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${clip})`}>
+        <rect width="60" height="40" fill="#012169" />
+        <path d="M0 0l60 40M60 0L0 40" stroke="#fff" strokeWidth="8" />
+        <path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" strokeWidth="4" />
+        <path d="M30 0v40M0 20h60" stroke="#fff" strokeWidth="14" />
+        <path d="M30 0v40M0 20h60" stroke="#C8102E" strokeWidth="8" />
+      </g>
+    </svg>
+  )
+}
+
 export function ArkLogo({ className }) {
   return (
     <svg className={className} viewBox="0 0 64 64" aria-hidden="true">

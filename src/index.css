@@ -213,9 +213,17 @@ a:hover {
   justify-content: center;
   min-height: 44px;
   min-width: 44px;
+  padding: 0 0.7rem;
   color: inherit;
-  font-weight: 700;
   text-decoration: none;
+}
+
+.lang-flag {
+  display: block;
+  width: 1.65rem;
+  height: 1.1rem;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(12, 24, 28, 0.18);
 }
 
 .lang-switch a[aria-current="page"] {

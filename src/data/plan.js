@@ -2,9 +2,6 @@ export const AREAS = [
   { id: 'hk-nt-hill', label: '香港新界近山', hint: '較需留意山泥傾瀉與洪水／雨水引致的低窪水浸。', hazards: ['landslide', 'flood', 'typhoon', 'outage'] },
   { id: 'hk-urban', label: '香港市區', hint: '較需留意大廈火警、停電，以及颱風期間棚架與高空墮物。', hazards: ['fire', 'outage', 'typhoon'] },
   { id: 'hk-coast', label: '香港離島／海邊', hint: '較需留意風暴潮、渡輪中斷與颱風期間補給。', hazards: ['typhoon', 'flood', 'outage'] },
-  { id: 'tw-north', label: '台灣北部', hint: '較需留意地震、颱風與豪雨。', hazards: ['quake', 'typhoon', 'flood'] },
-  { id: 'tw-south', label: '台灣中南部', hint: '較需留意颱風、洪水與地震。', hazards: ['typhoon', 'flood', 'quake'] },
-  { id: 'tw-east', label: '台灣東部', hint: '較需留意地震，以及颱風引致的交通中斷。', hazards: ['quake', 'typhoon', 'outage'] },
   { id: 'mo', label: '澳門', hint: '較需留意颱風、水浸與低層進水。', hazards: ['typhoon', 'flood', 'outage'] },
   { id: 'other', label: '其他城市或地區', hint: '請按當地常見災害勾選，並填上官方預警來源。', hazards: [] },
 ]
@@ -38,9 +35,6 @@ const AREA_EN = {
   'hk-nt-hill': ['Hong Kong New Territories, near hills', 'Watch for landslides and rain flooding on low ground.'],
   'hk-urban': ['Hong Kong urban area', 'Watch for building fires, power cuts, and falling objects in a typhoon.'],
   'hk-coast': ['Hong Kong islands or coast', 'Watch for storm surge, stopped ferries, and supplies during a typhoon.'],
-  'tw-north': ['Northern Taiwan', 'Watch for earthquakes, typhoons, and heavy rain.'],
-  'tw-south': ['Central and southern Taiwan', 'Watch for typhoons, floods, and earthquakes.'],
-  'tw-east': ['Eastern Taiwan', 'Watch for earthquakes and typhoons that cut transport.'],
   mo: ['Macao', 'Watch for typhoons, flooding, and water entering lower floors.'],
   other: ['Another city or region', 'Tick the local hazards and name the official warning source.'],
 }
@@ -140,7 +134,7 @@ export function drillReminder(form, locale = 'zh-Hant') {
   if (form.hazards?.includes('typhoon') || form.hazards?.includes('flood') || form.area?.startsWith('hk') || form.area === 'mo') {
     items.push(tr('每年四月風季前：檢查門窗、去水口、食水與藥物，並探望鄰近長者。', 'Each April, before the wind season: check windows, drains, water, and medicine, and visit older neighbours.'))
   }
-  if (form.hazards?.includes('quake') || form.area?.startsWith('tw') || form.area === 'jp') {
+  if (form.hazards?.includes('quake')) {
     items.push(tr('每季一次：演練「趴下、掩護、穩住」，檢查傢俬固定與應急包效期。', 'Once a season: practise drop, cover, and hold, and check furniture fixings and bag dates.'))
   }
   if (form.hazards?.includes('fire')) {

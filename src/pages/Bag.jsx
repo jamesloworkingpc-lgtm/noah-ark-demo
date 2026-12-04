@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import PageBanner from '../components/PageBanner.jsx'
 import SpeakButton from '../components/SpeakButton.jsx'
 import { buildBagList, regionsFor } from '../data/bag.js'
@@ -19,7 +19,13 @@ export default function Bag() {
   const { locale, t } = useLocale()
   const regions = regionsFor(locale)
   const [form, setForm] = useLocalStorage('noah-ark-bag', INITIAL)
-  const result = useMemo(() => buildBagList(form, locale), [form, locale])
+  const regionId = regions.some((item) => item.id === form.regionId) ? form.regionId : 'hk'
+  const result = useMemo(() => buildBagList({ ...form, regionId }, locale), [form, regionId, locale])
+
+  useEffect(() => {
+    if (form.regionId === regionId) return
+    setForm((prev) => (prev.regionId === regionId ? prev : { ...prev, regionId }))
+  }, [form.regionId, regionId, setForm])
   const { region, items } = result
 
   const update = (patch) => setForm((prev) => ({ ...prev, ...patch }))
@@ -55,7 +61,7 @@ export default function Bag() {
           <div className="stack">
             <div>
               <label htmlFor="region">{t('國家或地區', 'Place')}</label>
-              <select id="region" value={form.regionId} onChange={(e) => update({ regionId: e.target.value })}>
+              <select id="region" value={regionId} onChange={(e) => update({ regionId: e.target.value })}>
                 {regions.map((item) => (
                   <option key={item.id} value={item.id}>{item.flag} {item.name}</option>
                 ))}

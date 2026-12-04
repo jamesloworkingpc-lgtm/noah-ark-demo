@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { localizePath } from '../i18n.js'
 import { LocaleLink, LocaleNavLink, useLocale } from '../locale.jsx'
-import { ArkLogo } from './Icons.jsx'
+import { ArkLogo, FlagHk, FlagUk } from './Icons.jsx'
 
 export default function Header({ kids }) {
   const { locale, barePath, t } = useLocale()
@@ -41,8 +41,22 @@ export default function Header({ kids }) {
   ]
   const languageSwitch = (
     <div className="lang-switch" role="group" aria-label={t('語言', 'Language')}>
-      <Link to={localizePath('zh-Hant', barePath)} aria-current={locale !== 'en' ? 'page' : undefined}>中文</Link>
-      <Link to={localizePath('en', barePath)} aria-current={locale === 'en' ? 'page' : undefined}>EN</Link>
+      <Link
+        to={localizePath('zh-Hant', barePath)}
+        aria-current={locale !== 'en' ? 'page' : undefined}
+        aria-label={t('繁體中文', 'Traditional Chinese')}
+        title={t('繁體中文', 'Traditional Chinese')}
+      >
+        <FlagHk className="lang-flag" />
+      </Link>
+      <Link
+        to={localizePath('en', barePath)}
+        aria-current={locale === 'en' ? 'page' : undefined}
+        aria-label="English"
+        title="English"
+      >
+        <FlagUk className="lang-flag" />
+      </Link>
     </div>
   )
   const [menuPath, setMenuPath] = useState(location.pathname)

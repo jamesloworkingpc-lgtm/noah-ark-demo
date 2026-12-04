@@ -160,7 +160,7 @@ export const EN_LESSONS = {
           'If you can leave safely, leave. Do not go back for belongings. Close the door to slow the fire. Use stairs, not a lift.',
           'Smoke takes your bearings faster than flame. Stay low, cover your nose and mouth, and test the door with the back of your hand. If it is hot, do not open it.',
           'If smoke and fire block the exit, stay in the room, close the door, block the gap, and signal from a window. Do not hide in a wardrobe or under a bed.',
-          'Once you are out, call the local emergency number (999 in Hong Kong and Macao, 119 in Taiwan). Give the address, the floor, and whether anyone is trapped.',
+          'Once you are out, call the local emergency number (999 in Hong Kong and Macao). Give the address, the floor, and whether anyone is trapped.',
         ],
       },
       {

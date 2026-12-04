@@ -1,6 +1,5 @@
 export const REGIONS = [
   { id: 'hk', name: '香港', nameEn: 'Hong Kong', flag: '🇭🇰', climate: 'tropical', emergency: '999', emergencyEn: '999', note: '留意天文台風球、暴雨與山泥傾瀉警告。', noteEn: 'Watch Hong Kong Observatory signals, rainstorms, and landslide warnings.' },
-  { id: 'tw', name: '台灣', nameEn: 'Taiwan', flag: '🇹🇼', climate: 'subtropical', emergency: '119（火災／救護）、110（警察）', emergencyEn: '119 (fire and ambulance), 110 (police)', note: '留意中央氣象署颱風、豪雨與地震資訊。', noteEn: 'Watch the Central Weather Administration for typhoons, heavy rain, and earthquakes.' },
   { id: 'mo', name: '澳門', nameEn: 'Macao', flag: '🇲🇴', climate: 'tropical', emergency: '999', emergencyEn: '999', note: '留意氣象局熱帶氣旋與暴雨預警。', noteEn: 'Watch the Meteorological and Geophysical Bureau for cyclones and rainstorms.' },
   { id: 'jp', name: '日本', nameEn: 'Japan', flag: '🇯🇵', climate: 'temperate', emergency: '119（消防／急救）、110（警察）', emergencyEn: '119 (fire and ambulance), 110 (police)', note: '留意氣象廳地震、津波與避難指示。', noteEn: 'Watch the Japan Meteorological Agency for earthquakes, tsunami, and evacuation orders.' },
   { id: 'other-tropical', name: '其他熱帶／亞熱帶地區', nameEn: 'Another tropical or subtropical place', flag: '🌏', climate: 'tropical', emergency: '當地緊急熱線', emergencyEn: 'The local emergency number', note: '請填上當地官方預警渠道與緊急電話。', noteEn: 'Write down the local official warning channel and emergency number.' },
