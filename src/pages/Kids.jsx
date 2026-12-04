@@ -1,4 +1,5 @@
 import { storiesFor } from '../data/kids.js'
+import UiIcon from '../components/UiIcon.jsx'
 import { LocaleLink, useLocale } from '../locale.jsx'
 
 export default function Kids() {
@@ -18,7 +19,7 @@ export default function Kids() {
         ))}
       </div>
       <p style={{ marginTop: '1.6rem' }}>
-        <LocaleLink className="btn btn-ghost" to="/">{t('回到主站', 'Main site')}</LocaleLink>
+        <LocaleLink className="btn btn-ghost" to="/"><UiIcon name="home" />{t('回到主站', 'Main site')}</LocaleLink>
       </p>
     </div>
   )

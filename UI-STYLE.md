@@ -11,6 +11,8 @@
 - 中文用 Noto Sans TC（含拉丁字母）。規格裡的 Udemy Sans 沒有繁中字形，不另加第三套英文字體。大標字重 700、行高 1.2；內文 16px、行高 1.6、字重 400。長輩大字版仍放大內文。
 - 不使用 Tailwind，不放 U 字標，也不把搜尋列做成首頁主視覺。
 - 不使用 Facebook、Google 的品牌色。
+- 操作控制在文字左側放一枚線條圖示：24 的 viewBox、`currentColor`、約 1.15rem。選單是三橫線。語言切換用國旗，不寫「中文 / EN」：繁體中文是香港區旗，English 是英國國旗。
+- 清單和分工列也放圖示，圖示說明項目，不取代勾選或數量。國家或地區的選單不列出台灣。
 
 # Udemy — Style Reference
 > Modern classroom whiteboard with violet ink.

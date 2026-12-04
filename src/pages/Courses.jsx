@@ -1,4 +1,5 @@
 import courses from '../data/courses.json'
+import UiIcon from '../components/UiIcon.jsx'
 import { LocaleLink, useLocale } from '../locale.jsx'
 
 const PHOTOS = {
@@ -49,7 +50,7 @@ export default function Courses() {
                     </section>
                   ))}
                 </div>
-                <LocaleLink className="studio-btn" to={`/courses/${course.id}`}>{t('查看這門工作坊', 'Open this workshop')}</LocaleLink>
+                <LocaleLink className="studio-btn" to={`/courses/${course.id}`}><UiIcon name="eye" />{t('查看這門工作坊', 'Open this workshop')}</LocaleLink>
               </div>
             </article>
           )

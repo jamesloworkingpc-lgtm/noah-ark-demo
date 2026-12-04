@@ -3,6 +3,7 @@ import Quiz from '../components/Quiz.jsx'
 import SpeakButton from '../components/SpeakButton.jsx'
 import { lessonsFor } from '../data/lessons.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import UiIcon from '../components/UiIcon.jsx'
 import { LocaleLink, LocaleNavigate, useLocale } from '../locale.jsx'
 
 export default function Lesson() {
@@ -42,7 +43,7 @@ export default function Lesson() {
           <p className="studio-fee">{lesson.fee}</p>
           <p>{lesson.when}</p>
           <p>{lesson.where}</p>
-          <a className="studio-btn" href={`#enrol-${lesson.id}`}>{t('報名', 'Enrol')}</a>
+          <a className="studio-btn" href={`#enrol-${lesson.id}`}><UiIcon name="pencil" />{t('報名', 'Enrol')}</a>
         </aside>
       </section>
 
@@ -73,7 +74,7 @@ export default function Lesson() {
         </ul>
         <p className="disclaimer">{t('本清單僅供教育用途，請同時遵從當地政府與救援單位指示。', 'This list is for education. Also follow local government and rescue services.')}</p>
         <div className="toolbar no-print" style={{ marginTop: '1rem' }}>
-          <button type="button" className="btn btn-primary" onClick={printChecklist}>{t('列印／下載清單', 'Print or save the list')}</button>
+          <button type="button" className="btn btn-primary" onClick={printChecklist}><UiIcon name="print" />{t('列印／下載清單', 'Print or save the list')}</button>
         </div>
       </section>
 
@@ -97,7 +98,7 @@ export default function Lesson() {
             <input id={nameId} name="name" type="text" autoComplete="name" required />
             <label htmlFor={emailId}>{t('電郵', 'Email')}</label>
             <input id={emailId} name="email" type="email" autoComplete="email" required />
-            <button className="studio-btn" type="submit">{t('提交報名', 'Submit enrolment')}</button>
+            <button className="studio-btn" type="submit"><UiIcon name="send" />{t('提交報名', 'Submit enrolment')}</button>
           </form>
         )}
       </section>

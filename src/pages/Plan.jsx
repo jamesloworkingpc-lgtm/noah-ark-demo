@@ -1,9 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
 import PageBanner from '../components/PageBanner.jsx'
 import SpeakButton from '../components/SpeakButton.jsx'
+import UiIcon, { IconField } from '../components/UiIcon.jsx'
 import { areasFor, defaultDuties, drillReminder, evacSummary, hazardsFor, homesFor, languagesFor } from '../data/plan.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 import { useLocale } from '../locale.jsx'
+
+const HAZARD_ICON = {
+  quake: 'quake',
+  typhoon: 'storm',
+  flood: 'flood',
+  landslide: 'landslide',
+  fire: 'fire',
+  outage: 'bolt',
+  industrial: 'factory',
+}
 
 const INITIAL = {
   area: 'hk-urban',
@@ -88,20 +99,24 @@ export default function Plan() {
         <form className="stack" style={{ maxWidth: '40rem' }} onSubmit={(e) => { e.preventDefault(); setStep(2) }}>
           <div>
             <label htmlFor="area">{t('居住地區', 'Where you live')}</label>
-            <select id="area" value={plan.area} onChange={(e) => update({ area: e.target.value, hazards: AREAS.find((a) => a.id === e.target.value)?.hazards?.length ? AREAS.find((a) => a.id === e.target.value).hazards : form.hazards })}>
-              {AREAS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-            </select>
+            <IconField icon="pin">
+              <select id="area" value={plan.area} onChange={(e) => update({ area: e.target.value, hazards: AREAS.find((a) => a.id === e.target.value)?.hazards?.length ? AREAS.find((a) => a.id === e.target.value).hazards : form.hazards })}>
+                {AREAS.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </select>
+            </IconField>
             {area && <p className="hint">{area.hint}</p>}
           </div>
           <div>
             <label htmlFor="homeType">{t('住家類型', 'Type of home')}</label>
-            <select id="homeType" value={form.homeType} onChange={(e) => update({ homeType: e.target.value })}>
-              {HOME_TYPES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-            </select>
+            <IconField icon="house">
+              <select id="homeType" value={form.homeType} onChange={(e) => update({ homeType: e.target.value })}>
+                {HOME_TYPES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </select>
+            </IconField>
             {home && <p className="hint">{home.hint}</p>}
           </div>
           <div className="form-actions">
-            <button className="btn btn-primary" type="submit">{t('下一步', 'Next')}</button>
+            <button className="btn btn-primary" type="submit">{t('下一步', 'Next')}<UiIcon name="chevron-right" /></button>
           </div>
         </form>
       )}
@@ -119,14 +134,15 @@ export default function Plan() {
                     checked={form.hazards?.includes(item.id) || false}
                     onChange={() => toggleHazard(item.id)}
                   />
+                  <UiIcon name={HAZARD_ICON[item.id]} />
                   <span>{item.label}</span>
                 </label>
               ))}
             </div>
           </fieldset>
           <div className="form-actions">
-            <button className="btn btn-ghost" type="button" onClick={() => setStep(1)}>{t('上一步', 'Back')}</button>
-            <button className="btn btn-primary" type="submit">{t('下一步', 'Next')}</button>
+            <button className="btn btn-ghost" type="button" onClick={() => setStep(1)}><UiIcon name="chevron-left" />{t('上一步', 'Back')}</button>
+            <button className="btn btn-primary" type="submit">{t('下一步', 'Next')}<UiIcon name="chevron-right" /></button>
           </div>
         </form>
       )}
@@ -138,27 +154,33 @@ export default function Plan() {
             <div className="choice-grid two">
               <label className="choice">
                 <input type="checkbox" checked={!!form.hasInfant} onChange={(e) => update({ hasInfant: e.target.checked })} />
+                <UiIcon name="baby" />
                 <span>{t('嬰幼兒', 'Baby or toddler')}</span>
               </label>
               <label className="choice">
                 <input type="checkbox" checked={!!form.hasElder} onChange={(e) => update({ hasElder: e.target.checked })} />
+                <UiIcon name="elder" />
                 <span>{t('長者', 'Older person')}</span>
               </label>
               <label className="choice">
                 <input type="checkbox" checked={!!form.hasDisability} onChange={(e) => update({ hasDisability: e.target.checked })} />
+                <UiIcon name="access" />
                 <span>{t('殘障或行動／感官障礙', 'Disability, mobility, or senses')}</span>
               </label>
               <label className="choice">
                 <input type="checkbox" checked={!!form.hasPet} onChange={(e) => update({ hasPet: e.target.checked })} />
+                <UiIcon name="paw" />
                 <span>{t('寵物', 'Pet')}</span>
               </label>
             </div>
           </fieldset>
           <div>
             <label htmlFor="language">{t('家庭常用語言', 'Language the household uses')}</label>
-            <select id="language" value={form.language} onChange={(e) => update({ language: e.target.value })}>
-              {LANGUAGES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-            </select>
+            <IconField icon="language">
+              <select id="language" value={form.language} onChange={(e) => update({ language: e.target.value })}>
+                {LANGUAGES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+              </select>
+            </IconField>
             <p className="hint">{t('這是印在計劃上、給救援人員看的家人用語，和頁首的介面語言分開。', 'This is printed on the plan for rescuers. It is separate from the language of this website.')}</p>
           </div>
           <div>
@@ -186,8 +208,8 @@ export default function Plan() {
             <input id="meetingFar" type="text" value={form.meetingFar || ''} onChange={(e) => update({ meetingFar: e.target.value })} placeholder={t('例如：區外親友家或社區中心', 'For example: a relative outside the district, or a community centre')} />
           </div>
           <div className="form-actions">
-            <button className="btn btn-ghost" type="button" onClick={() => setStep(2)}>{t('上一步', 'Back')}</button>
-            <button className="btn btn-primary" type="submit">{t('產生家庭計劃', 'Make the plan')}</button>
+            <button className="btn btn-ghost" type="button" onClick={() => setStep(2)}><UiIcon name="chevron-left" />{t('上一步', 'Back')}</button>
+            <button className="btn btn-primary" type="submit"><UiIcon name="clipboard" />{t('產生家庭計劃', 'Make the plan')}</button>
           </div>
         </form>
       )}
@@ -195,8 +217,8 @@ export default function Plan() {
       {step === 4 && (
         <>
           <div className="toolbar no-print">
-            <button type="button" className="btn btn-ghost" onClick={() => setStep(1)}>{t('修改答案', 'Edit answers')}</button>
-            <button type="button" className="btn btn-primary" onClick={() => window.print()}>{t('列印／下載計劃', 'Print or save the plan')}</button>
+            <button type="button" className="btn btn-ghost" onClick={() => setStep(1)}><UiIcon name="pencil" />{t('修改答案', 'Edit answers')}</button>
+            <button type="button" className="btn btn-primary" onClick={() => window.print()}><UiIcon name="print" />{t('列印／下載計劃', 'Print or save the plan')}</button>
             <SpeakButton text={speakText} />
           </div>
           <article className="print-sheet" style={{ marginTop: '1rem' }}>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import UiIcon from './UiIcon.jsx'
 import { useLocale } from '../locale.jsx'
 
 export default function Quiz({ lessonId, questions }) {
@@ -65,7 +66,7 @@ export default function Quiz({ lessonId, questions }) {
         </fieldset>
       ))}
       <div className="toolbar">
-        <button className="btn btn-secondary" type="submit">{t('提交答案', 'Submit answers')}</button>
+        <button className="btn btn-secondary" type="submit"><UiIcon name="check" />{t('提交答案', 'Submit answers')}</button>
         {(submitted || typeof saved === 'number') && (
           <span className="score-pill">{t('本課得分：', 'Score: ')}{submitted ? score : saved}/3</span>
         )}

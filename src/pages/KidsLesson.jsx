@@ -1,6 +1,7 @@
 import { useParams } from 'react-router-dom'
 import SpeakButton from '../components/SpeakButton.jsx'
 import { storiesFor } from '../data/kids.js'
+import UiIcon from '../components/UiIcon.jsx'
 import { LocaleLink, LocaleNavigate, useLocale } from '../locale.jsx'
 import { KidsArt } from './Kids.jsx'
 
@@ -23,8 +24,8 @@ export default function KidsLesson() {
         <div className="callout"><strong>{t('記住：', 'Remember: ')}</strong>{story.tip}</div>
       </article>
       <p className="toolbar" style={{ marginTop: '1.2rem' }}>
-        <LocaleLink className="btn btn-ghost" to="/kids">{t('其他故事', 'Other stories')}</LocaleLink>
-        <LocaleLink className="btn btn-secondary" to="/">{t('回到主站', 'Main site')}</LocaleLink>
+        <LocaleLink className="btn btn-ghost" to="/kids"><UiIcon name="book" />{t('其他故事', 'Other stories')}</LocaleLink>
+        <LocaleLink className="btn btn-secondary" to="/"><UiIcon name="home" />{t('回到主站', 'Main site')}</LocaleLink>
       </p>
     </div>
   )

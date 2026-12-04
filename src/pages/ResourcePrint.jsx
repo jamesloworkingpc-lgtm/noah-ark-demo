@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { resourcesFor } from '../data/resources.js'
+import UiIcon from '../components/UiIcon.jsx'
 import { LocaleLink, LocaleNavigate, useLocale } from '../locale.jsx'
 
 export default function ResourcePrint() {
@@ -12,7 +13,7 @@ export default function ResourcePrint() {
     <div className="container page-hero">
       <p className="eyebrow no-print"><LocaleLink to="/resources">{t('資源下載', 'Printables')}</LocaleLink></p>
       <div className="toolbar no-print">
-        <button type="button" className="btn btn-primary" onClick={() => window.print()}>{t('列印此頁', 'Print this page')}</button>
+        <button type="button" className="btn btn-primary" onClick={() => window.print()}><UiIcon name="print" />{t('列印此頁', 'Print this page')}</button>
       </div>
       <article className="print-sheet" style={{ marginTop: '1rem' }}>
         <h1>{resource.title}</h1>

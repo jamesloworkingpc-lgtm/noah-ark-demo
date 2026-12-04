@@ -3,6 +3,7 @@ import Voices, { FaceRow } from '../components/Voices.jsx'
 import courses from '../data/courses.json'
 import news from '../data/news.json'
 import { lessonsFor } from '../data/lessons.js'
+import UiIcon from '../components/UiIcon.jsx'
 import { LocaleLink, useLocale } from '../locale.jsx'
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -55,8 +56,8 @@ export default function Home() {
               )}
             </p>
             <div className="hero-actions">
-              <LocaleLink className="btn btn-primary" to="/about">{t('認識我們', 'About us')}</LocaleLink>
-              <LocaleLink className="btn-text" to="/organizations">{t('機構合作', 'For organisations')}</LocaleLink>
+              <LocaleLink className="btn btn-primary" to="/about"><UiIcon name="people" />{t('認識我們', 'About us')}</LocaleLink>
+              <LocaleLink className="btn-text" to="/organizations"><UiIcon name="handshake" /><span>{t('機構合作', 'For organisations')}</span></LocaleLink>
             </div>
             <div style={{ marginTop: '0.8rem' }}>
               <SpeakButton text={heroText} />

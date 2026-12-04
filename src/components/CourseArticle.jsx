@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 import Voices from './Voices.jsx'
+import UiIcon from './UiIcon.jsx'
 import { LocaleLink, useLocale } from '../locale.jsx'
 
 const MEDIA = {
@@ -52,7 +53,7 @@ export default function CourseArticle({ course, heading = 'h1' }) {
             <p className="studio-fee">{copy.sessions[0].fee}</p>
             <p>{copy.sessions[0].when}</p>
             <p>{copy.sessions[0].where}</p>
-            <a className="studio-btn" href={`#enrol-${course.id}`}>{t('報名', 'Enrol')}</a>
+            <a className="studio-btn" href={`#enrol-${course.id}`}><UiIcon name="pencil" />{t('報名', 'Enrol')}</a>
           </aside>
         </div>
       </section>
@@ -116,7 +117,8 @@ export default function CourseArticle({ course, heading = 'h1' }) {
                 aria-expanded={open === index}
                 onClick={() => setOpen(open === index ? -1 : index)}
               >
-                {item.q}
+                <span>{item.q}</span>
+                <span className="chevron"><UiIcon name="chevron-down" /></span>
               </button>
               {open === index && <p>{item.a}</p>}
             </div>
@@ -145,7 +147,7 @@ export default function CourseArticle({ course, heading = 'h1' }) {
             <input id={nameId} name="name" type="text" autoComplete="name" required />
             <label htmlFor={emailId}>{t('電郵', 'Email')}</label>
             <input id={emailId} name="email" type="email" autoComplete="email" required />
-            <button className="studio-btn" type="submit">{t('提交報名', 'Submit enrolment')}</button>
+            <button className="studio-btn" type="submit"><UiIcon name="send" />{t('提交報名', 'Submit enrolment')}</button>
           </form>
         )}
       </section>

@@ -1,5 +1,6 @@
 import PageBanner from '../components/PageBanner.jsx'
 import { resourcesFor } from '../data/resources.js'
+import UiIcon from '../components/UiIcon.jsx'
 import { LocaleLink, useLocale } from '../locale.jsx'
 
 export default function Resources() {
@@ -20,7 +21,7 @@ export default function Resources() {
           <LocaleLink className="resource-card" key={item.id} to={`/resources/${item.id}`}>
             <h2>{item.title}</h2>
             <p className="muted">{item.summary}</p>
-            <span className="badge">{t('開啟可列印頁', 'Open the printable page')}</span>
+            <span className="badge"><UiIcon name="print" />{t('開啟可列印頁', 'Open the printable page')}</span>
           </LocaleLink>
         ))}
       </div>

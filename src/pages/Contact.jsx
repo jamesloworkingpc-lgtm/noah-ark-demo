@@ -1,5 +1,6 @@
 import PageBanner from '../components/PageBanner.jsx'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import UiIcon from '../components/UiIcon.jsx'
 import { LocaleLink, useLocale } from '../locale.jsx'
 
 export default function Contact() {
@@ -50,7 +51,7 @@ export default function Contact() {
             <label htmlFor="contact-message">{t('訊息', 'Message')}</label>
             <textarea id="contact-message" name="message" required />
           </div>
-          <button className="btn btn-primary" type="submit">{t('送出', 'Send')}</button>
+          <button className="btn btn-primary" type="submit"><UiIcon name="send" />{t('送出', 'Send')}</button>
         </form>
       )}
     </div>

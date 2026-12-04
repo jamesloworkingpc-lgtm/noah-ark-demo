@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLocale } from '../locale.jsx'
+import UiIcon from './UiIcon.jsx'
 
 function useReducedMotion() {
   const [reduce, setReduce] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -100,7 +101,7 @@ export default function Slider({ slides, label, autoplay = false, perView = 1 })
         </div>
       </div>
       <div className="slider-controls">
-        <button type="button" className="slider-arrow" onClick={() => go(-1)} aria-label={t('上一張', 'Previous')}>‹</button>
+        <button type="button" className="slider-arrow" onClick={() => go(-1)} aria-label={t('上一張', 'Previous')}><UiIcon name="chevron-left" /></button>
         <div className="slider-dots">
           {Array.from({ length: max + 1 }, (_, dot) => (
             <button
@@ -113,7 +114,7 @@ export default function Slider({ slides, label, autoplay = false, perView = 1 })
             />
           ))}
         </div>
-        <button type="button" className="slider-arrow" onClick={() => go(1)} aria-label={t('下一張', 'Next')}>›</button>
+        <button type="button" className="slider-arrow" onClick={() => go(1)} aria-label={t('下一張', 'Next')}><UiIcon name="chevron-right" /></button>
         {autoplay && (
           <button
             type="button"
@@ -121,6 +122,7 @@ export default function Slider({ slides, label, autoplay = false, perView = 1 })
             aria-pressed={paused}
             onClick={() => setPaused((value) => !value)}
           >
+            <UiIcon name={paused ? 'play' : 'pause'} />
             {paused ? t('播放', 'Play') : t('暫停', 'Pause')}
           </button>
         )}

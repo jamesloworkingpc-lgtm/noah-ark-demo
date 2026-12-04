@@ -1,5 +1,6 @@
 import PageBanner from '../components/PageBanner.jsx'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import UiIcon, { IconField } from '../components/UiIcon.jsx'
 import { LocaleLink, useLocale } from '../locale.jsx'
 
 export default function Organizations() {
@@ -55,6 +56,7 @@ export default function Organizations() {
             </div>
             <div>
               <label htmlFor="orgType">{t('機構類型', 'Type')}</label>
+              <IconField icon="building">
               <select id="orgType" name="orgType" required>
                 <option value="school">{t('學校', 'School')}</option>
                 <option value="work">{t('職場／企業', 'Workplace')}</option>
@@ -62,6 +64,7 @@ export default function Organizations() {
                 <option value="ngo">{t('非政府組織或社區團體', 'NGO or community group')}</option>
                 <option value="other">{t('其他', 'Other')}</option>
               </select>
+              </IconField>
             </div>
             <div>
               <label htmlFor="contact">{t('聯絡人電郵', 'Contact email')}</label>
@@ -71,7 +74,7 @@ export default function Organizations() {
               <label htmlFor="message">{t('想了解的內容', 'What you want to know')}</label>
               <textarea id="message" name="message" required placeholder={t('例如：為員工安排一日課程，或查詢工坊日期。', 'For example: a one-day course for staff, or workshop dates.')} />
             </div>
-            <button className="btn btn-secondary" type="submit">{t('提交查詢', 'Submit enquiry')}</button>
+            <button className="btn btn-secondary" type="submit"><UiIcon name="send" />{t('提交查詢', 'Submit enquiry')}</button>
           </form>
         )}
       </div>

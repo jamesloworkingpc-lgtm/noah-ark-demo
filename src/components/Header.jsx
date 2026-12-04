@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { localizePath } from '../i18n.js'
 import { LocaleLink, LocaleNavLink, useLocale } from '../locale.jsx'
 import { ArkLogo, FlagHk, FlagUk } from './Icons.jsx'
+import UiIcon from './UiIcon.jsx'
 
 export default function Header({ kids }) {
   const { locale, barePath, t } = useLocale()
@@ -15,27 +16,27 @@ export default function Header({ kids }) {
       id: 'learn',
       label: t('學習', 'Learn'),
       items: [
-        { to: '/learn', label: t('課程', 'Courses') },
-        { to: '/courses', label: t('工作坊', 'Workshops') },
+        { to: '/learn', label: t('課程', 'Courses'), icon: 'book' },
+        { to: '/courses', label: t('工作坊', 'Workshops'), icon: 'board' },
       ],
     },
     {
       id: 'prepare',
       label: t('準備', 'Prepare'),
       items: [
-        { to: '/plan', label: t('家庭計劃', 'Family plan') },
-        { to: '/bag', label: t('逃生包', 'Go bag') },
-        { to: '/family', label: t('家庭團隊', 'Household team') },
-        { to: '/resources', label: t('資源下載', 'Printables') },
+        { to: '/plan', label: t('家庭計劃', 'Family plan'), icon: 'clipboard' },
+        { to: '/bag', label: t('逃生包', 'Go bag'), icon: 'bag' },
+        { to: '/family', label: t('家庭團隊', 'Household team'), icon: 'people' },
+        { to: '/resources', label: t('資源下載', 'Printables'), icon: 'download' },
       ],
     },
     {
       id: 'about',
       label: t('關於', 'About'),
       items: [
-        { to: '/about', label: t('認識我們', 'About') },
-        { to: '/organizations', label: t('機構合作', 'Organisations') },
-        { to: '/contact', label: t('聯絡我們', 'Contact') },
+        { to: '/about', label: t('認識我們', 'About'), icon: 'people' },
+        { to: '/organizations', label: t('機構合作', 'Organisations'), icon: 'handshake' },
+        { to: '/contact', label: t('聯絡我們', 'Contact'), icon: 'mail' },
       ],
     },
   ]
@@ -106,11 +107,13 @@ export default function Header({ kids }) {
                     onClick={() => setMenu(menu === group.id ? null : group.id)}
                   >
                     {group.label}
+                    <span className="chevron"><UiIcon name="chevron-down" /></span>
                   </button>
                   {menu === group.id && (
                     <div className="nav-drop-panel" id={`menu-${group.id}`} role="group" aria-label={group.label}>
                       {group.items.map((item) => (
                         <LocaleNavLink key={item.to} to={item.to} onClick={() => setMenu(null)}>
+                          <UiIcon name={item.icon} />
                           {item.label}
                         </LocaleNavLink>
                       ))}
@@ -124,7 +127,7 @@ export default function Header({ kids }) {
 
         <div className="header-tools">
           {languageSwitch}
-          {kids && <LocaleLink to="/" className="btn btn-ghost">{t('回到主站', 'Main site')}</LocaleLink>}
+          {kids && <LocaleLink to="/" className="btn btn-ghost"><UiIcon name="home" />{t('回到主站', 'Main site')}</LocaleLink>}
         </div>
 
         {!kids && (
@@ -135,6 +138,7 @@ export default function Header({ kids }) {
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
+            <UiIcon name={open ? 'close' : 'menu'} />
             {open ? t('關閉選單', 'Close menu') : t('選單', 'Menu')}
           </button>
         )}
@@ -148,6 +152,7 @@ export default function Header({ kids }) {
                 <p className="mobile-group-label">{group.label}</p>
                 {group.items.map((item) => (
                   <LocaleNavLink key={item.to} to={item.to}>
+                    <UiIcon name={item.icon} />
                     {item.label}
                   </LocaleNavLink>
                 ))}
