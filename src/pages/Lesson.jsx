@@ -1,32 +1,57 @@
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import Quiz from '../components/Quiz.jsx'
 import SpeakButton from '../components/SpeakButton.jsx'
-import { IconFire, IconIndustry, IconQuake, IconStorm } from '../components/Icons.jsx'
-import { LESSONS } from '../data/lessons.js'
-
-const ICONS = { quake: IconQuake, storm: IconStorm, fire: IconFire, industry: IconIndustry }
+import { lessonsFor } from '../data/lessons.js'
+import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { LocaleLink, LocaleNavigate, useLocale } from '../locale.jsx'
 
 export default function Lesson() {
   const { id } = useParams()
-  const lesson = LESSONS.find((item) => item.id === id)
-  if (!lesson) return <Navigate to="/learn" replace />
+  const { locale, t } = useLocale()
+  const lesson = lessonsFor(locale).lessons.find((item) => item.id === id)
+  const [signup, setSignup] = useLocalStorage(`noah-ark-course-${id || 'none'}`, { name: '', email: '', done: false })
+  if (!lesson) return <LocaleNavigate to="/learn" replace />
 
-  const Icon = ICONS[lesson.icon]
+  const nameId = `${lesson.id}-name`
+  const emailId = `${lesson.id}-email`
   const printChecklist = () => window.print()
 
-  return (
-    <div className="container page-hero">
-      <p className="eyebrow"><Link to="/learn">災害學習</Link> ／ {lesson.track === 'natural' ? '自然災害' : '人為災害'}</p>
-      <h1>{lesson.title}</h1>
-      <p className="lede">{lesson.summary}</p>
-      <div className="toolbar no-print">
-        <span className="badge">約 {lesson.minutes} 分鐘</span>
-        <SpeakButton text={lesson.speakIntro} />
-      </div>
+  const onSignup = (event) => {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    setSignup({
+      name: String(data.get('name') || '').trim(),
+      email: String(data.get('email') || '').trim(),
+      done: true,
+    })
+  }
 
-      <div className="prose" style={{ marginTop: '1.4rem' }}>
-        <div className="icon-wrap" aria-hidden="true">{Icon ? <Icon /> : null}</div>
-        <p className="muted">本課結構：{lesson.structure.join(' → ')}</p>
+  return (
+    <div className="studio">
+      <section className="studio-split">
+        <div className="studio-split-copy">
+          <p className="studio-kicker">
+            <LocaleLink to="/learn">{t('課程', 'Courses')}</LocaleLink>
+          </p>
+          <h1 className="studio-display">{lesson.title}</h1>
+          <p className="studio-lede">{lesson.summary}</p>
+          <p>{lesson.who}</p>
+        </div>
+        <aside className="studio-split-panel" aria-label={t('開課資料', 'Course details')}>
+          <p className="studio-panel-label">{t('學費', 'Fee')}</p>
+          <p className="studio-fee">{lesson.fee}</p>
+          <p>{lesson.when}</p>
+          <p>{lesson.where}</p>
+          <a className="studio-btn" href={`#enrol-${lesson.id}`}>{t('報名', 'Enrol')}</a>
+        </aside>
+      </section>
+
+      <figure className="studio-photo">
+        <img src={lesson.photo} alt={lesson.photoAlt} />
+      </figure>
+
+      <section className="studio-wrap studio-block prose">
+        <p className="muted">{t('本課結構：', 'This course: ')}{lesson.structure.join(' → ')}</p>
         {lesson.sections.map((section) => (
           <section key={section.heading}>
             <h2>{section.heading}</h2>
@@ -34,10 +59,10 @@ export default function Lesson() {
             {section.body.map((para) => <p key={para}>{para}</p>)}
           </section>
         ))}
-      </div>
+      </section>
 
-      <section className="print-sheet" style={{ marginTop: '2rem' }}>
-        <h2>{lesson.title}準備清單</h2>
+      <section className="print-sheet studio-wrap studio-block">
+        <h2>{lesson.title}{t('準備清單', ' checklist')}</h2>
         <ul className="check-list">
           {lesson.checklist.map((item) => (
             <li key={item}>
@@ -46,13 +71,36 @@ export default function Lesson() {
             </li>
           ))}
         </ul>
-        <p className="disclaimer">本清單僅供教育用途，請同時遵從當地政府與救援單位指示。</p>
+        <p className="disclaimer">{t('本清單僅供教育用途，請同時遵從當地政府與救援單位指示。', 'This list is for education. Also follow local government and rescue services.')}</p>
         <div className="toolbar no-print" style={{ marginTop: '1rem' }}>
-          <button type="button" className="btn btn-primary" onClick={printChecklist}>列印／下載清單</button>
+          <button type="button" className="btn btn-primary" onClick={printChecklist}>{t('列印／下載清單', 'Print or save the list')}</button>
         </div>
       </section>
 
-      <Quiz lessonId={lesson.id} questions={lesson.quiz} />
+      <div className="studio-wrap studio-block">
+        <Quiz lessonId={lesson.id} questions={lesson.quiz} />
+      </div>
+
+      <section className="studio-wrap studio-block" id={`enrol-${lesson.id}`}>
+        <h2>{t('報名', 'Enrol')}</h2>
+        <p>{t('留下姓名和電郵，我們會就這個班別與你聯絡。', 'Leave your name and email. We will contact you about this session.')}</p>
+        {signup.done ? (
+          <p className="studio-status" role="status">
+            {t(
+              `我們已收到${signup.name ? ` ${signup.name} 的` : ''}報名。`,
+              `We have received${signup.name ? ` ${signup.name}’s` : ''} enrolment.`,
+            )}
+          </p>
+        ) : (
+          <form className="studio-form" onSubmit={onSignup}>
+            <label htmlFor={nameId}>{t('姓名', 'Name')}</label>
+            <input id={nameId} name="name" type="text" autoComplete="name" required />
+            <label htmlFor={emailId}>{t('電郵', 'Email')}</label>
+            <input id={emailId} name="email" type="email" autoComplete="email" required />
+            <button className="studio-btn" type="submit">{t('提交報名', 'Submit enrolment')}</button>
+          </form>
+        )}
+      </section>
     </div>
   )
 }

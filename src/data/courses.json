@@ -1,0 +1,176 @@
+[
+  {
+    "id": "wilderness",
+    "zh-Hant": {
+      "title": "野外求生體驗",
+      "kicker": "課程",
+      "summary": "用一天到兩日，練習在沒有訊號時怎麼停下來、找方向、判斷水和遮蔽，以及怎樣發出求救。",
+      "audience": "想先弄清楚郊野走失時先做什麼的人。初級班歡迎家人同行。",
+      "takeaways": [
+        "迷路時先停、觀察、再決定要不要移動",
+        "分辨可求助的訊號，而不是盲目走下山",
+        "判斷水源是否值得靠近，以及失溫的早期跡象",
+        "知道什麼情況不該生火"
+      ],
+      "sessions": [
+        {
+          "id": "day",
+          "name": "單日初級",
+          "when": "2027年4月18日（日）09:00–17:00",
+          "where": "港島郊野公園集合點（金鐘站）",
+          "fee": "學費 HK$680",
+          "who": "6 歲以上；12 歲以下須由家長陪同",
+          "points": ["地圖與指北針的基本讀法", "求救哨與反光訊號的使用時機", "水源外觀與氣味的安全判斷", "臨時遮蔽與失溫跡象", "何時不該生火"]
+        },
+        {
+          "id": "overnight",
+          "name": "兩日一夜進階",
+          "when": "2027年5月15日至16日",
+          "where": "離島指定營地",
+          "fee": "學費 HK$980",
+          "who": "12 歲以上，需有基本體力",
+          "points": ["夜間集合與值更安排", "繩結只作固定裝備的概念說明", "傷者何時不搬動、如何呼救", "無痕山野：帶走垃圾、不採植物"]
+        },
+        {
+          "id": "mentor",
+          "name": "導師見習",
+          "when": "日期另議",
+          "where": "課室及一次郊野見習",
+          "fee": "學費 HK$4,800",
+          "who": "18 歲以上",
+          "points": ["小組安全與天氣改期判斷", "怎樣把技能講成可記住的步驟", "課堂紀錄與學員回饋"]
+        }
+      ],
+      "faq": [
+        { "q": "需要自備器材嗎？", "a": "單日班由課堂提供地圖、哨子和基本裝備。請穿長袖和行山鞋，並自備食水。" },
+        { "q": "會教生火步驟嗎？", "a": "不會。課堂只討論何時不該生火，以及山火風險和法例限制。" },
+        { "q": "惡劣天氣怎麼辦？", "a": "三號或以上風球、黃雨或以上暴雨警告生效時，活動改期，不勉強出發。" }
+      ]
+    },
+    "en": {
+      "title": "Wilderness field experience",
+      "kicker": "Course",
+      "summary": "One day, or one night out, to practise stopping when you have no signal: direction, water, shelter, and a call for help.",
+      "audience": "People who want a clear first move if they get lost. Families can join the day class together.",
+      "takeaways": [
+        "Stop, look, and decide before you walk farther",
+        "Signal for help instead of heading downhill at random",
+        "Judge whether water is worth approaching, and spot early hypothermia",
+        "Know when a fire should not be lit"
+      ],
+      "sessions": [
+        {
+          "id": "day",
+          "name": "One-day introduction",
+          "when": "Sunday 18 April 2027, 09:00–17:00",
+          "where": "Hong Kong Island country park, meeting at Admiralty Station",
+          "fee": "Fee HK$680",
+          "who": "Age 6 and up; under 12 with a parent",
+          "points": ["How to read a map and a compass", "When to use a whistle or a reflective signal", "Judging water by look and smell", "Temporary shelter and signs of hypothermia", "When not to light a fire"]
+        },
+        {
+          "id": "overnight",
+          "name": "Overnight practice",
+          "when": "15–16 May 2027",
+          "where": "A designated campsite on an outlying island",
+          "fee": "Fee HK$980",
+          "who": "Age 12 and up, with basic fitness",
+          "points": ["Night check-in and a watch rotation", "Knots explained only as a way to secure gear", "When not to move an injured person, and how to call for help", "Leave no trace: pack out waste, do not pick plants"]
+        },
+        {
+          "id": "mentor",
+          "name": "Instructor shadowing",
+          "when": "Date by arrangement",
+          "where": "A classroom plus one field day",
+          "fee": "Fee HK$4,800",
+          "who": "Age 18 and up",
+          "points": ["Group safety and when weather postpones a day", "How to teach a skill as steps people can remember", "Class notes and learner feedback"]
+        }
+      ],
+      "faq": [
+        { "q": "What should I bring?", "a": "The day class provides a map, a whistle, and basic kit. Wear long sleeves and walking shoes, and bring drinking water." },
+        { "q": "Will you teach how to start a fire?", "a": "No. The class only covers when a fire should not be lit, including wildfire risk and the law." },
+        { "q": "What if the weather turns bad?", "a": "If typhoon signal 3 or higher, or an amber rainstorm warning or above, is in force, the day is postponed." }
+      ]
+    }
+  },
+  {
+    "id": "preparedness",
+    "zh-Hant": {
+      "title": "社區防災工坊",
+      "kicker": "課程",
+      "summary": "兩日共 12 小時，把家庭計劃、逃生包、官方資訊和災後安排串成一次演練。",
+      "audience": "想為同住家人做一份用得着的安排的人。15 歲或以上。",
+      "takeaways": [
+        "寫出一份一頁紙的家庭計劃",
+        "知道逃生包裡什麼先放、什麼不必買",
+        "分辨官方預警和群組傳聞",
+        "說得出自己的急救限度：現場安全、打電話、不超越受過的訓練"
+      ],
+      "sessions": [
+        {
+          "id": "cohort",
+          "name": "兩日工坊",
+          "when": "2027年3月7日及14日（日）10:00–16:00",
+          "where": "九龍課室",
+          "fee": "學費 HK$880",
+          "who": "15 歲或以上，兩日都要出席",
+          "points": ["教材由課堂提供，參加者不用自備器材", "兩日都出席，方可完成課堂紀錄"]
+        }
+      ],
+      "modules": [
+        { "title": "你在社區裡的角色", "body": "先保護自己和同住的人，再看左右鄰居需要什麼幫忙。這不是救援人員的職位。", "to": "", "link": "" },
+        { "title": "本地的風、火、水、電", "body": "用香港常見的風球、暴雨、大廈火警和停電，對照四門一日課程。", "to": "/learn", "link": "打開課程" },
+        { "title": "家居準備", "body": "動手勾選三天用的食水、藥物和證件副本。清單依你家的人數產生。", "to": "/bag", "link": "產生逃生包清單" },
+        { "title": "家庭應變計劃", "body": "把集合點、聯絡人和撤離摘要寫在同一頁，停電也能看。", "to": "/plan", "link": "產生家庭計劃" },
+        { "title": "資訊與謠言", "body": "只轉發氣象部門、消防和民防的原文。截圖和「有熟人說」先擱下。", "to": "", "link": "" },
+        { "title": "當下怎麼選", "body": "火災沿樓梯走、水浸不涉水、化學煙霧按官方說的撤離或留在室內。", "to": "/learn/fire", "link": "先看火災課程" },
+        { "title": "急救停在哪裡", "body": "確保自己安全，請人打緊急電話，不搬動可能傷到脊柱的人。未受訓者不進行按壓練習。", "to": "/resources/first-aid", "link": "看急救流程圖" },
+        { "title": "避難與災後", "body": "收容點先問清楚飲水、藥物和兒童的位置。回家前等官方說結構和電力安全。", "to": "", "link": "" }
+      ],
+      "faq": [
+        { "q": "沒有經驗跟得上嗎？", "a": "這門工坊給第一次撰寫家庭計劃的人。課堂連到站內的一日課程和表格。" },
+        { "q": "需要出席兩日嗎？", "a": "需要。兩日各六小時，缺席一日便未能完成課堂紀錄。" },
+        { "q": "課堂提供什麼？", "a": "課室、教材和演練用的空白表格都由課堂提供。" }
+      ]
+    },
+    "en": {
+      "title": "Community preparedness workshop",
+      "kicker": "Course",
+      "summary": "Two days, 12 hours, joining a family plan, a go-bag, official information, and the hours after a disaster.",
+      "audience": "People making a plan the household can actually use. Age 15 and up.",
+      "takeaways": [
+        "Write a one-page family plan",
+        "See what goes in a bag first, and what you do not need to buy",
+        "Tell an official warning from a group-chat rumour",
+        "Name your first-aid limit: scene safety, a phone call, and nothing beyond your training"
+      ],
+      "sessions": [
+        {
+          "id": "cohort",
+          "name": "Two-day workshop",
+          "when": "Sundays 7 and 14 March 2027, 10:00–16:00",
+          "where": "Classroom in Kowloon",
+          "fee": "Fee HK$880",
+          "who": "Age 15 and up; both days required",
+          "points": ["Materials are provided; you do not need to bring equipment", "Both days are required to complete the class record"]
+        }
+      ],
+      "modules": [
+        { "title": "Your role on the street", "body": "Protect yourself and the people you live with, then see which neighbours need a hand. This is not a rescuer’s job.", "to": "", "link": "" },
+        { "title": "Local wind, fire, water, and power", "body": "Use Hong Kong typhoon signals, rainstorms, building fires, and blackouts, and match them to the four one-day courses.", "to": "/learn", "link": "Open the courses" },
+        { "title": "The home kit", "body": "Tick three days of water, medicine, and document copies. The list follows how many people live with you.", "to": "/bag", "link": "Build a go-bag list" },
+        { "title": "The family plan", "body": "Put the meeting points, contacts, and exit notes on one page you can read in a blackout.", "to": "/plan", "link": "Build a family plan" },
+        { "title": "Information and rumours", "body": "Forward only the weather service, fire service, and civil defence. Park screenshots and “someone I know said”.", "to": "", "link": "" },
+        { "title": "Choosing in the moment", "body": "Use the stairs in a fire, do not walk through floodwater, and follow the official order to leave or stay inside during chemical smoke.", "to": "/learn/fire", "link": "Open the fire course" },
+        { "title": "Where first aid stops", "body": "Make sure you are safe, have someone call the emergency number, and do not move a person who may have a spine injury. No compression practice without training.", "to": "/resources/first-aid", "link": "Open the first-aid sheet" },
+        { "title": "Shelter and the days after", "body": "At a shelter, ask where water, medicine, and children are. Wait for an official all-clear on structure and power before you go home.", "to": "", "link": "" }
+      ],
+      "faq": [
+        { "q": "Do I need experience?", "a": "The workshop is for a first family plan. It uses the one-day courses and forms on this site." },
+        { "q": "Do I need both days?", "a": "Yes. Each day is six hours. Missing one day means the class record is not complete." },
+        { "q": "What is provided?", "a": "The room, the materials, and the blank forms used in the exercises." }
+      ]
+    }
+  }
+]

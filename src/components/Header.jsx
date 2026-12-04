@@ -1,117 +1,147 @@
-import { useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
-import { usePreferences } from '../context/Preferences.jsx'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { localizePath } from '../i18n.js'
+import { LocaleLink, LocaleNavLink, useLocale } from '../locale.jsx'
 import { ArkLogo } from './Icons.jsx'
 
-const NAV = [
-  { to: '/', label: '首頁' },
-  { to: '/about', label: '認識我們' },
-  { to: '/learn', label: '災害學習' },
-  { to: '/plan', label: '家庭計劃' },
-  { to: '/bag', label: '逃生包' },
-  { to: '/family', label: '家庭團隊' },
-  { to: '/organizations', label: '機構合作' },
-  { to: '/resources', label: '資源下載' },
-]
-
 export default function Header({ kids }) {
-  const { largeType, toggleLargeType } = usePreferences()
+  const { locale, barePath, t } = useLocale()
   const [open, setOpen] = useState(false)
+  const [menu, setMenu] = useState(null)
+  const headerRef = useRef(null)
   const location = useLocation()
+  const groups = [
+    {
+      id: 'learn',
+      label: t('學習', 'Learn'),
+      items: [
+        { to: '/learn', label: t('課程', 'Courses') },
+        { to: '/courses', label: t('工作坊', 'Workshops') },
+      ],
+    },
+    {
+      id: 'prepare',
+      label: t('準備', 'Prepare'),
+      items: [
+        { to: '/plan', label: t('家庭計劃', 'Family plan') },
+        { to: '/bag', label: t('逃生包', 'Go bag') },
+        { to: '/family', label: t('家庭團隊', 'Household team') },
+        { to: '/resources', label: t('資源下載', 'Printables') },
+      ],
+    },
+    {
+      id: 'about',
+      label: t('關於', 'About'),
+      items: [
+        { to: '/about', label: t('認識我們', 'About') },
+        { to: '/organizations', label: t('機構合作', 'Organisations') },
+        { to: '/contact', label: t('聯絡我們', 'Contact') },
+      ],
+    },
+  ]
+  const languageSwitch = (
+    <div className="lang-switch" role="group" aria-label={t('語言', 'Language')}>
+      <Link to={localizePath('zh-Hant', barePath)} aria-current={locale !== 'en' ? 'page' : undefined}>中文</Link>
+      <Link to={localizePath('en', barePath)} aria-current={locale === 'en' ? 'page' : undefined}>EN</Link>
+    </div>
+  )
   const [menuPath, setMenuPath] = useState(location.pathname)
   if (menuPath !== location.pathname) {
     setMenuPath(location.pathname)
     setOpen(false)
+    setMenu(null)
   }
 
-  const typeToggle = (
-    <button
-      type="button"
-      className="toggle"
-      onClick={toggleLargeType}
-      aria-pressed={largeType}
-      aria-label={largeType ? '切換為標準版' : '切換為長輩大字版'}
-    >
-      <span className={largeType ? '' : 'on'}>標準版</span>
-      <span className={largeType ? 'on' : ''}>長輩大字版</span>
-    </button>
-  )
+  useEffect(() => {
+    const onPointer = (event) => {
+      if (!headerRef.current?.contains(event.target)) setMenu(null)
+    }
+    const onKey = (event) => {
+      if (event.key === 'Escape') setMenu(null)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [])
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="header-inner">
-        <Link to={kids ? '/kids' : '/'} className="brand">
+        <LocaleLink to={kids ? '/kids' : '/'} className="brand">
           <ArkLogo className="brand-mark" />
           <span className="brand-text">
-            現代挪亞方舟
-            <small>{kids ? '兒童版' : '防災教育與應急工具'}</small>
+            {t('現代挪亞方舟', 'Modern Noah’s Ark')}
+            <small>{kids ? t('兒童版', 'For children') : t('防災教育與應急工具', 'Preparedness lessons and tools')}</small>
           </span>
-        </Link>
+        </LocaleLink>
 
         {!kids && (
-          <nav className="primary-nav" aria-label="主要">
-            {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.to === '/'}
-              >
-                {item.label}
-              </NavLink>
-            ))}
+          <nav className="primary-nav" aria-label={t('主要', 'Primary')}>
+            {groups.map((group) => {
+              const current = group.items.some((item) => barePath === item.to || barePath.startsWith(`${item.to}/`))
+              return (
+                <div className="nav-drop" key={group.id}>
+                  <button
+                    type="button"
+                    aria-expanded={menu === group.id}
+                    aria-controls={`menu-${group.id}`}
+                    className={current ? 'is-current' : undefined}
+                    onClick={() => setMenu(menu === group.id ? null : group.id)}
+                  >
+                    {group.label}
+                  </button>
+                  {menu === group.id && (
+                    <div className="nav-drop-panel" id={`menu-${group.id}`} role="group" aria-label={group.label}>
+                      {group.items.map((item) => (
+                        <LocaleNavLink key={item.to} to={item.to} onClick={() => setMenu(null)}>
+                          {item.label}
+                        </LocaleNavLink>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
           </nav>
         )}
 
         <div className="header-tools">
-          {typeToggle}
-          {kids ? (
-            <Link to="/" className="btn btn-ghost">回到主站</Link>
-          ) : (
-            <>
-              <Link to="/kids" className="btn btn-ghost">兒童版</Link>
-              <Link to="/plan" className="btn btn-primary">免費產生家庭計劃</Link>
-            </>
-          )}
+          {languageSwitch}
+          {kids && <LocaleLink to="/" className="btn btn-ghost">{t('回到主站', 'Main site')}</LocaleLink>}
         </div>
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? '關閉選單' : '選單'}
-        </button>
+        {!kids && (
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? t('關閉選單', 'Close menu') : t('選單', 'Menu')}
+          </button>
+        )}
       </div>
 
-      <div id="mobile-menu" className={`mobile-panel${open ? ' open' : ''}`}>
-        <div className="container">
-          {kids ? (
-            <>
-              <Link to="/kids">兒童版首頁</Link>
-              <Link to="/kids/quake">地震小故事</Link>
-              <Link to="/kids/fire">火災小故事</Link>
-              <Link to="/">回到主站</Link>
-            </>
-          ) : (
-            NAV.map((item) => (
-              <NavLink key={item.to} to={item.to} end={item.to === '/'}>
-                {item.label}
-              </NavLink>
-            ))
-          )}
-          <div style={{ marginTop: '0.6rem' }}>{typeToggle}</div>
-          {!kids && (
-            <>
-              <Link to="/kids">兒童版</Link>
-              <Link to="/plan" className="btn btn-primary" style={{ marginTop: '0.4rem' }}>
-                免費產生家庭計劃
-              </Link>
-            </>
-          )}
+      {!kids && (
+        <div id="mobile-menu" className={`mobile-panel${open ? ' open' : ''}`}>
+          <div className="container">
+            {groups.map((group) => (
+              <div key={group.id}>
+                <p className="mobile-group-label">{group.label}</p>
+                {group.items.map((item) => (
+                  <LocaleNavLink key={item.to} to={item.to}>
+                    {item.label}
+                  </LocaleNavLink>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </header>
   )
 }

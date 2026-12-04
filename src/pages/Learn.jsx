@@ -1,85 +1,47 @@
-import { Link } from 'react-router-dom'
-import { IconFire, IconIndustry, IconQuake, IconStorm } from '../components/Icons.jsx'
-import { LATER_NOTES, LESSONS, UPCOMING } from '../data/lessons.js'
+import PageBanner from '../components/PageBanner.jsx'
+import { lessonsFor } from '../data/lessons.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
-
-const ICONS = {
-  quake: IconQuake,
-  storm: IconStorm,
-  fire: IconFire,
-  industry: IconIndustry,
-}
+import { LocaleLink, useLocale } from '../locale.jsx'
 
 export default function Learn() {
+  const { locale, t } = useLocale()
+  const { lessons } = lessonsFor(locale)
   const [resilience] = useLocalStorage('noah-ark-resilience', { scores: {} })
-  const values = Object.values(resilience.scores || {})
-  const total = values.reduce((sum, n) => sum + n, 0)
-  const done = values.length
-
-  const natural = LESSONS.filter((l) => l.track === 'natural')
-  const human = LESSONS.filter((l) => l.track === 'human')
 
   return (
-    <div className="container page-hero">
-      <p className="eyebrow">災害學習</p>
-      <h1>用短課建立可帶走的準備</h1>
-      <p className="lede">每課約三至五分鐘，附測驗與可列印清單。復原力分數只保存在你的瀏覽器，不會公開分享。</p>
-      {done > 0 && (
-        <p className="score-pill">私人復原力分數：{total} 分（已完成 {done} 課測驗）</p>
-      )}
-
-      <section className="section" style={{ paddingLeft: 0, paddingRight: 0 }}>
-        <p className="track-label">自然災害</p>
-        <p className="muted">課程骨架：事前準備 → 預警怎麼讀 → 撤離要點 → 社區互助</p>
-        <div className="card-grid two" style={{ marginTop: '1rem' }}>
-          {natural.map((lesson) => (
-            <LessonCard key={lesson.id} lesson={lesson} score={resilience.scores?.[lesson.id]} />
-          ))}
-          {UPCOMING.filter((l) => l.track === 'natural').map((item) => (
-            <UpcomingCard key={item.id} item={item} />
-          ))}
+    <div className="studio">
+      <PageBanner
+        kicker={t('課程', 'Courses')}
+        title={t('四門一日課程', 'Four one-day courses')}
+        photo="/photos/activity-learn.jpg"
+        alt={t('學員在課室上課', 'Learners in a classroom')}
+      >
+        <p className="studio-lede">
+          {t(
+            '地震、颱風／洪水、火災、工業事故。課室在九龍，每門學費 HK$480。',
+            'Earthquake, typhoon and flood, fire, and industrial incidents. Each day is in Kowloon. The fee is HK$480.',
+          )}
+        </p>
+      </PageBanner>
+      <div className="studio-wrap studio-block" style={{ paddingTop: 0 }}>
+        <div className="card-grid two">
+          {lessons.map((lesson) => {
+            const score = resilience.scores?.[lesson.id]
+            return (
+              <LocaleLink className="lesson-card course-tile" key={lesson.id} to={`/learn/${lesson.id}`}>
+                <img src={lesson.photo} alt={lesson.photoAlt} />
+                <div className="course-tile-body">
+                  <h2>{lesson.title}</h2>
+                  <p className="muted">{lesson.when}</p>
+                  <p>{lesson.where}</p>
+                  <p>{lesson.fee}</p>
+                  {typeof score === 'number' && <p className="muted">{t('測驗', 'Quiz')} {score}/3</p>}
+                </div>
+              </LocaleLink>
+            )
+          })}
         </div>
-        <p className="hint" style={{ marginTop: '0.8rem' }}>{LATER_NOTES.natural}</p>
-      </section>
-
-      <section className="section" style={{ paddingLeft: 0, paddingRight: 0, paddingTop: 0 }}>
-        <p className="track-label">人為災害</p>
-        <p className="muted">課程骨架：跑／躲／報 → 基本急救 → 資訊核實 → 心理支援入口</p>
-        <div className="card-grid two" style={{ marginTop: '1rem' }}>
-          {human.map((lesson) => (
-            <LessonCard key={lesson.id} lesson={lesson} score={resilience.scores?.[lesson.id]} />
-          ))}
-          {UPCOMING.filter((l) => l.track === 'human').map((item) => (
-            <UpcomingCard key={item.id} item={item} />
-          ))}
-        </div>
-        <p className="hint" style={{ marginTop: '0.8rem' }}>{LATER_NOTES.human}</p>
-      </section>
-    </div>
-  )
-}
-
-function LessonCard({ lesson, score }) {
-  const Icon = ICONS[lesson.icon]
-  return (
-    <Link className="lesson-card" to={`/learn/${lesson.id}`}>
-      <div className="icon-wrap">{Icon ? <Icon /> : null}</div>
-      <h2>{lesson.title}</h2>
-      <p className="muted">{lesson.summary}</p>
-      <div className="badge-row">
-        <span className="badge">約 {lesson.minutes} 分鐘</span>
-        {typeof score === 'number' && <span className="badge sand">測驗 {score}/3</span>}
       </div>
-    </Link>
-  )
-}
-
-function UpcomingCard({ item }) {
-  return (
-    <article className="lesson-card soon" aria-disabled="true">
-      <h2>{item.title}</h2>
-      <p className="muted">{item.summary}</p>
-      <div className="badge-row"><span className="badge">即將推出</span></div>
-    </article>
+    </div>
   )
 }

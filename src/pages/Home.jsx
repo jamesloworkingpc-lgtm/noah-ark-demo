@@ -1,120 +1,143 @@
-import { Link } from 'react-router-dom'
 import SpeakButton from '../components/SpeakButton.jsx'
-import { IconEar, IconList, IconPrint, IconQuake, IconStorm, IconFire, IconIndustry, WaveHero } from '../components/Icons.jsx'
-import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import Voices, { FaceRow } from '../components/Voices.jsx'
+import courses from '../data/courses.json'
+import news from '../data/news.json'
+import { lessonsFor } from '../data/lessons.js'
+import { LocaleLink, useLocale } from '../locale.jsx'
 
-const HERO_TEXT =
-  '災難來之前，先為家人準備好。現代挪亞方舟：用你的語言，一步一步學防災、備應急包、訂家庭撤離計劃。'
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+
+function formatNewsDate(iso, locale) {
+  const [year, month, day] = iso.split('-').map(Number)
+  if (locale === 'en') return `${day} ${MONTHS[month - 1]} ${year}`
+  return `${year}年${month}月${day}日`
+}
 
 export default function Home() {
-  const [signup, setSignup] = useLocalStorage('noah-ark-signup', { name: '', email: '', done: false })
-
-  const onSignup = (event) => {
-    event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    setSignup({
-      name: String(data.get('name') || '').trim(),
-      email: String(data.get('email') || '').trim(),
-      done: true,
-    })
-  }
+  const { locale, t } = useLocale()
+  const lessons = lessonsFor(locale).lessons
+  const heroText = t(
+    '現代挪亞方舟是防災教育組織，為住戶、學校與職場提供工作坊、一日課程、家庭應變計劃和逃生包清單。',
+    'Modern Noah’s Ark is a preparedness organisation. It offers workshops, one-day courses, a family plan, and a go-bag list for households, schools, and workplaces.',
+  )
+  const picks = [
+    ...courses.map((course) => {
+      const copy = course[locale]
+      return {
+        key: course.id,
+        to: `/courses/${course.id}`,
+        title: copy.title,
+        photo: course.id === 'wilderness' ? '/photos/session-wilderness.jpg' : '/photos/session-preparedness.jpg',
+        alt: course.id === 'wilderness'
+          ? t('學員在郊野課堂', 'Learners on a field day')
+          : t('學員在課室討論', 'Learners in a classroom'),
+      }
+    }),
+    ...lessons.map((lesson) => ({
+      key: lesson.id,
+      to: `/learn/${lesson.id}`,
+      title: lesson.title,
+      photo: lesson.photo,
+      alt: lesson.photoAlt,
+    })),
+  ]
 
   return (
     <>
-      <section className="hero">
-        <div className="container hero-grid">
-          <div>
-            <p className="eyebrow">現代挪亞方舟</p>
-            <h1>災難來之前，先為家人準備好</h1>
-            <p className="lede">
-              現代挪亞方舟：用你的語言，一步一步學防災、備應急包、訂家庭撤離計劃。
+      <section className="home-hero">
+        <div className="home-hero-frame">
+          <div className="home-hero-card">
+            <h1>{t('現代挪亞方舟', 'Modern Noah’s Ark')}</h1>
+            <p>
+              {t(
+                '我們是防災教育組織，服務住戶、學校與職場。事先準備，並在災害前照顧同住的人與鄰舍。',
+                'We are a preparedness organisation for households, schools, and workplaces. Prepare early, and look after the people you live with and your neighbours.',
+              )}
             </p>
             <div className="hero-actions">
-              <Link className="btn btn-primary" to="/plan">免費產生我的家庭計劃</Link>
-              <Link className="btn btn-secondary" to="/bag">開始個人化逃生包</Link>
-              <Link className="btn-text" to="/learn">瀏覽災害學習</Link>
+              <LocaleLink className="btn btn-primary" to="/about">{t('認識我們', 'About us')}</LocaleLink>
+              <LocaleLink className="btn-text" to="/organizations">{t('機構合作', 'For organisations')}</LocaleLink>
             </div>
-            <div style={{ marginTop: '1rem' }}>
-              <SpeakButton text={HERO_TEXT} />
+            <div style={{ marginTop: '0.8rem' }}>
+              <SpeakButton text={heroText} />
             </div>
           </div>
-          <WaveHero className="illu" />
+          <img className="home-hero-photo" src="/photos/banner-home.jpg" alt={t('導師與學員在課室', 'An instructor with learners')} />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container home-pick">
+          <div className="home-pick-copy">
+            <h2>{t('工作坊與課程', 'Workshops and courses')}</h2>
+            <p>{t('兩門工作坊，四門一日課程。', 'Two workshops and four one-day courses.')}</p>
+          </div>
+          <div className="home-pick-grid">
+            {picks.map((item) => (
+              <LocaleLink className="home-tile" key={item.key} to={item.to}>
+                <img src={item.photo} alt={item.alt} />
+                <span className="home-tile-label">
+                  <strong>{item.title}</strong>
+                  <span aria-hidden="true">→</span>
+                </span>
+              </LocaleLink>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
+          <h2>{t('最新消息', 'News')}</h2>
+          <div className="news-list">
+            {news.map((item) => {
+              const copy = item[locale]
+              return (
+                <LocaleLink className="news-item" key={item.id} to={item.to}>
+                  <time className="news-date" dateTime={item.date}>{formatNewsDate(item.date, locale)}</time>
+                  <div>
+                    <h3>{copy.title}</h3>
+                    <p className="muted">{copy.body}</p>
+                  </div>
+                </LocaleLink>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <h2>{t('課程對象', 'Who the courses are for')}</h2>
           <div className="card-grid three">
-            <article className="value-card">
-              <div className="icon-wrap"><IconList /></div>
-              <h2>一分鐘得到專屬清單</h2>
-              <p className="muted">按地區、家人與寵物條件，產生屬於你家的計劃與逃生包清單。</p>
-            </article>
-            <article className="value-card">
-              <div className="icon-wrap"><IconPrint /></div>
-              <h2>可列印、可帶走</h2>
-              <p className="muted">一頁紙家庭計劃與打包清單，放進抽屜或貼在冰箱，停電也用得着。</p>
-            </article>
-            <article className="value-card">
-              <div className="icon-wrap"><IconEar /></div>
-              <h2>字夠大、也聽得到</h2>
-              <p className="muted">可切換長輩大字版，重要步驟可朗讀，讓更多家人一起準備。</p>
-            </article>
+            <LocaleLink className="card" to="/courses">
+              <h3>{t('住戶', 'Households')}</h3>
+              <p>{t('為同住家人報讀工作坊，或先上一門一日課程。', 'Join a workshop with the people you live with, or start with a one-day course.')}</p>
+            </LocaleLink>
+            <LocaleLink className="card" to="/organizations">
+              <h3>{t('學校與職場', 'Schools and workplaces')}</h3>
+              <p>{t('可另約工作坊或一日課程。', 'A workshop or a one-day course can be booked separately.')}</p>
+            </LocaleLink>
+            <LocaleLink className="card" to="/organizations">
+              <h3>{t('社區', 'Neighbourhoods')}</h3>
+              <p>{t('社區團體可安排一次到場的防災課。', 'A community group can arrange one on-site preparedness session.')}</p>
+            </LocaleLink>
           </div>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <div className="section-head">
-            <h2>從常見災害開始學</h2>
-            <Link to="/learn">觀看全部課程</Link>
-          </div>
-          <div className="card-grid four">
-            <Link className="lesson-card" to="/learn/earthquake">
-              <div className="icon-wrap"><IconQuake /></div>
-              <h3>地震</h3>
-              <p className="muted">趴下、掩護、穩住，再沿安全路線離開。</p>
-            </Link>
-            <Link className="lesson-card" to="/learn/typhoon-flood">
-              <div className="icon-wrap"><IconStorm /></div>
-              <h3>颱風／洪水</h3>
-              <p className="muted">讀懂預警，絕不涉水穿越急流。</p>
-            </Link>
-            <Link className="lesson-card" to="/learn/fire">
-              <div className="icon-wrap"><IconFire /></div>
-              <h3>火災</h3>
-              <p className="muted">先逃再報，走樓梯，低姿前進。</p>
-            </Link>
-            <Link className="lesson-card" to="/learn/industrial">
-              <div className="icon-wrap"><IconIndustry /></div>
-              <h3>工業事故</h3>
-              <p className="muted">先判斷該走還是就地避難。</p>
-            </Link>
-          </div>
+          <h2>{t('導師', 'Instructors')}</h2>
+          <FaceRow />
         </div>
       </section>
 
       <section className="section">
-        <div className="container preview-block preview-grid">
-          <div className="plan-thumb" aria-label="家庭計劃樣本預覽">
-            <h3>家庭防災計劃（樣本）</h3>
-            <dl>
-              <dt>地區</dt><dd>香港市區 · 高層住宅</dd>
-              <dt>集合點</dt><dd>地下大堂出口旁的公園入口</dd>
-              <dt>聯絡</dt><dd>家人、鄰居、區外親友</dd>
-              <dt>演練</dt><dd>風季前檢查物資，每半年走一次樓梯</dd>
-            </dl>
-            <div className="badge-row">
-              <span className="badge">可列印</span>
-              <span className="badge sand">可下載</span>
-            </div>
-          </div>
-          <div>
-            <h2>一頁紙，全家看得懂</h2>
-            <p className="muted">把緊急聯絡、撤離路線、集合點與分工寫在同一頁。無需登入，資料只保存在你的瀏覽器。</p>
-            <Link className="btn btn-primary" to="/plan">免費產生我的家庭計劃</Link>
-          </div>
+        <div className="container">
+          <h2>{t('學員怎麼說', 'What learners say')}</h2>
+          <Voices page="home" />
+          <img className="band-photo" src="/photos/activity-group.jpg" alt={t('課堂結束後的學員合照', 'Learners together after a class')} style={{ marginTop: '1.4rem' }} />
         </div>
       </section>
 
@@ -124,36 +147,14 @@ export default function Home() {
             <svg width="28" height="28" viewBox="0 0 28 28"><path d="M14 4 6 7.5v7.2c0 5 3.6 8.2 8 9.3 4.4-1.1 8-4.3 8-9.3V7.5L14 4Z" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
           </div>
           <div>
-            <h2>核心內容中立、科學防災</h2>
+            <h2>{t('防災教育', 'Preparedness education')}</h2>
             <p>
-              「挪亞方舟」象徵事先準備、彼此照顧。公開課程以科學防災為本，不要求任何信仰。
-              課程方向對齊國際減災教育的公開倡議（例如 UNDRR、紅十字會風格的公眾防災教育），本站並非上述機構的官方合作、認可或認證。
+              {t(
+                '公開內容以防災教育為本，不要求任何信仰。實際行動請同時遵從當地官方指示。',
+                'Public material is practical preparedness. It asks for no faith. Follow local official instructions as well.',
+              )}
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container signup">
-          <h2>五日防災短課</h2>
-          <p className="muted">留下姓名與電郵，示範登記只儲存在本機瀏覽器，不會發送到伺服器。</p>
-          {signup.done ? (
-            <p className="notice-ok" role="status">
-              已記下{signup.name ? ` ${signup.name} 的` : ''}示範登記。正式網站啟用後，才會寄出五日短課。
-            </p>
-          ) : (
-            <form className="stack" onSubmit={onSignup} style={{ maxWidth: '32rem' }}>
-              <div>
-                <label htmlFor="signup-name">姓名</label>
-                <input id="signup-name" name="name" type="text" autoComplete="name" required />
-              </div>
-              <div>
-                <label htmlFor="signup-email">電郵</label>
-                <input id="signup-email" name="email" type="email" autoComplete="email" required />
-              </div>
-              <button className="btn btn-secondary" type="submit">示範登記</button>
-            </form>
-          )}
         </div>
       </section>
     </>

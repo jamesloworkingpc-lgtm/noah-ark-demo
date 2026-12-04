@@ -1,3 +1,5 @@
+import { EN_LATER, EN_LESSONS, EN_UPCOMING } from './lessons.en.js'
+
 export const LESSONS = [
   {
     id: 'earthquake',
@@ -6,9 +8,15 @@ export const LESSONS = [
     minutes: 4,
     summary: '先固定家具與備妥應急包，搖晃時趴下、掩護、穩住，搖停再沿安全路線撤離。',
     icon: 'quake',
+    when: '2027年1月16日（六）09:00–17:00',
+    where: '九龍課室',
+    fee: '學費 HK$480',
+    who: '住戶、學校與職場均可參加',
+    photo: '/photos/course-earthquake.jpg',
+    photoAlt: '導師與學員在桌旁練習防護',
     ready: true,
     structure: ['事前準備', '預警怎麼讀', '撤離要點', '社區互助'],
-    speakIntro: '地震防災短課。記住四件事：事前準備、讀懂預警、安全撤離、鄰里互助。',
+    speakIntro: '地震一日課程。記住四件事：事前準備、讀懂預警、安全撤離、鄰里互助。',
     sections: [
       {
         heading: '事前準備',
@@ -78,9 +86,15 @@ export const LESSONS = [
     minutes: 5,
     summary: '風季前先檢查門窗與排水，讀懂風球與水浸預警，絕不涉水開車或步行穿過急流。',
     icon: 'storm',
+    when: '2027年2月20日（六）09:00–17:00',
+    where: '九龍課室',
+    fee: '學費 HK$480',
+    who: '住戶、學校與職場均可參加',
+    photo: '/photos/course-typhoon.jpg',
+    photoAlt: '兩位成年人在室內做風季準備',
     ready: true,
     structure: ['事前準備', '預警怎麼讀', '撤離要點', '社區互助'],
-    speakIntro: '颱風與洪水防災短課。風季前準備、讀懂預警、安全撤離、關顧鄰里。',
+    speakIntro: '颱風與洪水一日課程。風季前準備、讀懂預警、安全撤離、關顧鄰里。',
     sections: [
       {
         heading: '事前準備',
@@ -150,9 +164,15 @@ export const LESSONS = [
     minutes: 4,
     summary: '發現火警先逃再報，保持低姿沿樓梯離開；衣服着火時停下來、倒地、打滾。',
     icon: 'fire',
+    when: '2027年3月20日（六）09:00–17:00',
+    where: '九龍課室',
+    fee: '學費 HK$480',
+    who: '住戶、學校與職場均可參加',
+    photo: '/photos/course-fire.jpg',
+    photoAlt: '學員沿樓梯平靜離開',
     ready: true,
     structure: ['跑／躲／報', '基本急救', '資訊核實', '心理支援入口'],
-    speakIntro: '火災防災短課。重點是跑、躲、報，以及基本急救與核實資訊。',
+    speakIntro: '火災一日課程。重點是先離開、沿樓梯走，以及核實資訊。',
     sections: [
       {
         heading: '跑／躲／報',
@@ -221,9 +241,15 @@ export const LESSONS = [
     minutes: 4,
     summary: '化工洩漏或爆炸事故時，先判斷該「走」還是「留在室內避難」，並只依循官方指示行動。',
     icon: 'industry',
+    when: '2027年4月17日（六）09:00–17:00',
+    where: '九龍課室',
+    fee: '學費 HK$480',
+    who: '住戶、學校與職場均可參加',
+    photo: '/photos/course-industrial.jpg',
+    photoAlt: '學員留在室內、遠離窗戶等候',
     ready: true,
     structure: ['跑／躲／報', '基本急救', '資訊核實', '心理支援入口'],
-    speakIntro: '工業事故防災短課。重點是跑或躲的決策、通報、急救與核實資訊。',
+    speakIntro: '工業事故一日課程。重點是判斷該離開還是留在室內，並只跟官方指示。',
     sections: [
       {
         heading: '跑／躲／報',
@@ -296,4 +322,15 @@ export const UPCOMING = [
 export const LATER_NOTES = {
   natural: '海嘯、火山等課程將稍後加入。',
   human: '衝突、網絡安全等課題將稍後加入。',
+}
+
+export function lessonsFor(locale) {
+  if (locale !== 'en') {
+    return { lessons: LESSONS, upcoming: UPCOMING, later: LATER_NOTES }
+  }
+  return {
+    lessons: LESSONS.map((lesson) => ({ ...lesson, ...EN_LESSONS[lesson.id] })),
+    upcoming: EN_UPCOMING,
+    later: EN_LATER,
+  }
 }

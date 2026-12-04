@@ -1,8 +1,12 @@
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
+import { LocaleProvider } from './locale.jsx'
 import About from './pages/About.jsx'
 import Bag from './pages/Bag.jsx'
 import Care from './pages/Care.jsx'
+import Contact from './pages/Contact.jsx'
+import Course from './pages/Course.jsx'
+import Courses from './pages/Courses.jsx'
 import Family from './pages/Family.jsx'
 import Home from './pages/Home.jsx'
 import Kids from './pages/Kids.jsx'
@@ -15,25 +19,42 @@ import Plan from './pages/Plan.jsx'
 import ResourcePrint from './pages/ResourcePrint.jsx'
 import Resources from './pages/Resources.jsx'
 
+const PAGES = [
+  ['/', Home],
+  ['/about', About],
+  ['/learn', Learn],
+  ['/learn/:id', Lesson],
+  ['/courses', Courses],
+  ['/courses/:id', Course],
+  ['/plan', Plan],
+  ['/bag', Bag],
+  ['/family', Family],
+  ['/organizations', Organizations],
+  ['/contact', Contact],
+  ['/resources', Resources],
+  ['/resources/:id', ResourcePrint],
+  ['/kids', Kids],
+  ['/kids/:id', KidsLesson],
+  ['/care', Care],
+]
+
+function localizedRoutes(prefix) {
+  return PAGES.map(([path, Page]) => {
+    const full = path === '/' ? (prefix || '/') : `${prefix}${path}`
+    return <Route key={full} path={full} element={<Page />} />
+  })
+}
+
 export default function App() {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/learn" element={<Learn />} />
-        <Route path="/learn/:id" element={<Lesson />} />
-        <Route path="/plan" element={<Plan />} />
-        <Route path="/bag" element={<Bag />} />
-        <Route path="/family" element={<Family />} />
-        <Route path="/organizations" element={<Organizations />} />
-        <Route path="/resources" element={<Resources />} />
-        <Route path="/resources/:id" element={<ResourcePrint />} />
-        <Route path="/kids" element={<Kids />} />
-        <Route path="/kids/:id" element={<KidsLesson />} />
-        <Route path="/care" element={<Care />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+    <LocaleProvider>
+      <Routes>
+        <Route element={<Layout />}>
+          {localizedRoutes('')}
+          {localizedRoutes('/en')}
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </LocaleProvider>
   )
 }

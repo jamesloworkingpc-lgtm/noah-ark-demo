@@ -1,32 +1,38 @@
-import { Link } from 'react-router-dom'
+import { LocaleLink, useLocale } from '../locale.jsx'
 
 export default function Footer({ kids }) {
+  const { t } = useLocale()
+
   return (
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-grid">
           <div>
-            <strong>現代挪亞方舟</strong>
-            <p>為每個家庭與社區提供可落地的防災教育與應急工具。</p>
-            <p>目前提供繁體中文，其他語言稍後推出。</p>
+            <strong>{t('現代挪亞方舟', 'Modern Noah’s Ark')}</strong>
+            <p>{t('為每個家庭與社區提供可落地的防災教育與應急工具。', 'Practical preparedness lessons and tools for households and neighbourhoods.')}</p>
+            <p>{t('公開頁提供繁體中文與 English。', 'Public pages are in Traditional Chinese and English.')}</p>
           </div>
           <div className="footer-links">
-            <Link to="/about">認識我們</Link>
-            <Link to="/learn">災害學習</Link>
-            <Link to="/plan">家庭計劃</Link>
-            <Link to="/bag">逃生包</Link>
-            <Link to="/resources">資源下載</Link>
-            {kids ? <Link to="/">回到主站</Link> : <Link to="/kids">兒童版</Link>}
+            <LocaleLink to="/about">{t('認識我們', 'About')}</LocaleLink>
+            <LocaleLink to="/learn">{t('課程', 'Courses')}</LocaleLink>
+            <LocaleLink to="/courses">{t('工作坊', 'Workshops')}</LocaleLink>
+            <LocaleLink to="/plan">{t('家庭計劃', 'Family plan')}</LocaleLink>
+            <LocaleLink to="/bag">{t('逃生包', 'Go bag')}</LocaleLink>
+            <LocaleLink to="/resources">{t('資源下載', 'Printables')}</LocaleLink>
+            {kids && <LocaleLink to="/">{t('回到主站', 'Main site')}</LocaleLink>}
           </div>
           <div className="footer-links">
-            <span>聯絡我們（示範，尚未啟用）</span>
+            <LocaleLink to="/contact">{t('聯絡我們', 'Contact')}</LocaleLink>
             <a href="mailto:hello@noahark.example">hello@noahark.example</a>
-            <Link to="/organizations">機構合作</Link>
-            <Link to="/care">關懷模組（可選）</Link>
+            <LocaleLink to="/organizations">{t('機構合作', 'Organisations')}</LocaleLink>
+            <LocaleLink to="/care">{t('關懷模組（可選）', 'Care module (optional)')}</LocaleLink>
           </div>
         </div>
         <div className="footer-meta">
-          本計劃僅供教育用途，請同時遵從當地政府與救援單位指示。本站不取代官方預警或現場指揮。課程方向對齊國際減災教育的公開倡議（例如 UNDRR、紅十字會風格的公眾防災教育），本站並非上述機構的官方合作、認可或認證。
+          {t(
+            '內容供防災教育使用。請同時遵從當地政府與救援單位的指示。',
+            'This material is for preparedness education. Follow local government and rescue services as well.',
+          )}
         </div>
       </div>
     </footer>

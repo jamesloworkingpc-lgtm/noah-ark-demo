@@ -1,0 +1,33 @@
+{
+  "team": [
+    { "photo": "/photos/about-karen.jpg", "zh-Hant": { "name": "陳可恩", "role": "課程總監" }, "en": { "name": "Karen Chan", "role": "Course director" } },
+    { "photo": "/photos/about-hoyin.jpg", "zh-Hant": { "name": "林浩然", "role": "野外導師" }, "en": { "name": "Ho-yin Lam", "role": "Field instructor" } },
+    { "photo": "/photos/about-amira.jpg", "zh-Hant": { "name": "Amira Hassan", "role": "社區培訓" }, "en": { "name": "Amira Hassan", "role": "Community training" } },
+    { "photo": "/photos/about-david.jpg", "zh-Hant": { "name": "David Okonkwo", "role": "應急計劃" }, "en": { "name": "David Okonkwo", "role": "Response planning" } },
+    { "photo": "/photos/about-priya.jpg", "zh-Hant": { "name": "Priya Nair", "role": "家庭準備" }, "en": { "name": "Priya Nair", "role": "Household preparedness" } },
+    { "photo": "/photos/about-elena.jpg", "zh-Hant": { "name": "Elena Vogt", "role": "機構培訓" }, "en": { "name": "Elena Vogt", "role": "Organisation training" } }
+  ],
+  "quotes": [
+    {
+      "id": "lee",
+      "photo": "/photos/voice-lee.jpg",
+      "pages": ["home", "preparedness"],
+      "zh-Hant": { "name": "李敏", "place": "香港", "quote": "兩日工坊之後，我家的集合點和聯絡人寫在同一頁，停電時也找得到。" },
+      "en": { "name": "Lee Man", "place": "Hong Kong", "quote": "After the two-day workshop, our meeting point and contacts sit on one page we can read in a blackout." }
+    },
+    {
+      "id": "samuel",
+      "photo": "/photos/voice-samuel.jpg",
+      "pages": ["home", "wilderness"],
+      "zh-Hant": { "name": "Samuel Adeyemi", "place": "拉各斯", "quote": "單日班讓我先學會停下來看地圖，而不是沒有訊號就繼續走。" },
+      "en": { "name": "Samuel Adeyemi", "place": "Lagos", "quote": "The day class taught me to stop and read the map, instead of walking on with no signal." }
+    },
+    {
+      "id": "hana",
+      "photo": "/photos/voice-hana.jpg",
+      "pages": ["home", "preparedness", "wilderness"],
+      "zh-Hant": { "name": "Hana Putri", "place": "新加坡", "quote": "一日課程和工坊用的是同一套判斷：先確認自己安全，再按官方指示行動。" },
+      "en": { "name": "Hana Putri", "place": "Singapore", "quote": "The one-day courses and the workshop use the same judgement: make yourself safe, then follow the official instruction." }
+    }
+  ]
+}

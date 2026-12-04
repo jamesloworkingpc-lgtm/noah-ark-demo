@@ -1,0 +1,54 @@
+[
+  {
+    "id": "wilderness-enrol",
+    "date": "2026-12-01",
+    "to": "/courses/wilderness",
+    "zh-Hant": {
+      "title": "野外求生體驗接受報名",
+      "body": "單日初級於港島郊野公園集合，學費 HK$680。兩日一夜與導師見習的安排見課程頁。"
+    },
+    "en": {
+      "title": "Wilderness field experience is open",
+      "body": "The one-day class meets at a Hong Kong Island country park. The fee is HK$680. Overnight and instructor dates are on the course page."
+    }
+  },
+  {
+    "id": "workshop-hours",
+    "date": "2026-11-18",
+    "to": "/courses/preparedness",
+    "zh-Hant": {
+      "title": "社區防災工坊為兩日十二小時",
+      "body": "工坊把家庭計劃、逃生包和官方資訊串成一次演練。兩日都要出席，課室在九龍。"
+    },
+    "en": {
+      "title": "The preparedness workshop is two days",
+      "body": "Twelve hours join a family plan, a go-bag, and official information. Both days are required. The room is in Kowloon."
+    }
+  },
+  {
+    "id": "lessons-live",
+    "date": "2026-11-04",
+    "to": "/learn",
+    "zh-Hant": {
+      "title": "四門一日課程接受報名",
+      "body": "地震、颱風與洪水、火災、工業事故各為一日，課室在九龍，學費 HK$480。"
+    },
+    "en": {
+      "title": "Four one-day courses are open",
+      "body": "Earthquake, typhoon and flood, fire, and industrial incidents each take one day in a Kowloon classroom. The fee is HK$480."
+    }
+  },
+  {
+    "id": "org-enquiry",
+    "date": "2026-10-20",
+    "to": "/organizations",
+    "zh-Hant": {
+      "title": "學校與職場可另約一日課程",
+      "body": "機構請在合作頁留下名稱與電郵。我們在工作日內回覆。"
+    },
+    "en": {
+      "title": "Schools and workplaces can book a one-day course",
+      "body": "Leave the organisation name and an email on the organisations page. We reply within a working day."
+    }
+  }
+]

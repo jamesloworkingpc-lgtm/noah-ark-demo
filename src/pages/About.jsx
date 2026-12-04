@@ -1,26 +1,60 @@
+import PageBanner from '../components/PageBanner.jsx'
+import { useLocale } from '../locale.jsx'
+
+const TEAM = [
+  { photo: '/photos/about-karen.jpg', name: ['陳可恩', 'Karen Chan'], role: ['課程總監，香港', 'Course director, Hong Kong'] },
+  { photo: '/photos/about-hoyin.jpg', name: ['林浩然', 'Ho-yin Lam'], role: ['野外導師，香港', 'Field instructor, Hong Kong'] },
+  { photo: '/photos/about-amira.jpg', name: ['Amira Hassan', 'Amira Hassan'], role: ['社區培訓，開羅', 'Community training, Cairo'] },
+  { photo: '/photos/about-david.jpg', name: ['David Okonkwo', 'David Okonkwo'], role: ['應急計劃，拉各斯', 'Response planning, Lagos'] },
+  { photo: '/photos/about-priya.jpg', name: ['Priya Nair', 'Priya Nair'], role: ['家庭準備，新加坡', 'Household preparedness, Singapore'] },
+  { photo: '/photos/about-elena.jpg', name: ['Elena Vogt', 'Elena Vogt'], role: ['機構培訓，柏林', 'Organisation training, Berlin'] },
+]
+
 export default function About() {
+  const { t } = useLocale()
   return (
+    <>
+    <PageBanner
+      kicker={t('認識我們', 'About')}
+      title={t('防災教育與應急工具', 'Preparedness lessons and tools')}
+      photo="/photos/hero-briefing.jpg"
+      alt={t('學員圍桌檢視準備文件', 'Learners reviewing preparedness papers around a table')}
+    >
+      <p className="studio-lede">{t(
+        '現代挪亞方舟為住戶、學校與職場提供一日課程、工作坊、家庭應變計劃和逃生包清單。',
+        'Modern Noah’s Ark offers one-day courses, workshops, a family response plan, and a go-bag list.',
+      )}</p>
+    </PageBanner>
     <div className="container page-hero">
-      <p className="eyebrow">認識我們</p>
-      <h1>先做出用得着的一步</h1>
       <div className="prose">
-        <h2>我們是誰</h2>
-        <p>
-          現代挪亞方舟是一個面向普通家庭的防災教育與應急工具網站。我們希望先推出真正用得着的內容：短課、可列印的家庭計劃，以及按家庭情況產生的逃生包清單，再逐步擴展到更多災種、語言與機構工具。
-        </p>
-        <h2>為什麼叫這個名字</h2>
-        <p>
-          「挪亞方舟」在這裡象徵事先準備，以及在風雨來臨前照顧家人與鄰舍。公開內容以科學防災為先，不要求任何信仰，也不會在預設頁面使用宗教語言或符號。
-        </p>
-        <h2>先做網站，應用程式稍後再來</h2>
-        <p>
-          較完整的教學與影片適合放在網站，讓家人可以一起慢慢看。隨身查閱、語音與離線工具，會在應用程式階段再做。現階段的重點，是先讓一份計劃和一張清單能夠帶離螢幕。
-        </p>
-        <h2>我們不會做的事</h2>
-        <p>
-          本站不取代政府預警、救援部門或現場指揮。工具與教材只供教育用途，實際行動請同時遵從當地官方指示。我們也不會宣稱擁有國際救援組織的官方認證或背書。
-        </p>
+        <h2>{t('我們是誰', 'Who we are')}</h2>
+        <p>{t(
+          '現代挪亞方舟為住戶、學校與職場提供一日課程、工作坊、家庭應變計劃和逃生包清單。公開頁提供繁體中文與英文。',
+          'Modern Noah’s Ark offers one-day courses, workshops, a family response plan, and a go-bag list for households, schools, and workplaces. Public pages are in Traditional Chinese and English.',
+        )}</p>
+        <h2>{t('名稱', 'The name')}</h2>
+        <p>{t(
+          '「挪亞方舟」指事先準備，以及在災害前照顧同住的人與鄰舍。公開內容以防災教育為本，不要求任何信仰。',
+          'The ark means preparing early, and looking after the people you live with and your neighbours. Public pages are practical and ask for no faith.',
+        )}</p>
+        <h2>{t('導師', 'Instructors')}</h2>
+        <p>{t(
+          '課程由不同城市的導師編寫與授課，內容對照住戶可以執行的步驟。',
+          'Courses are written and taught by instructors in different cities. The material stays with steps a household can carry out.',
+        )}</p>
+      </div>
+      <div className="team-grid">
+        {TEAM.map((person) => (
+          <figure className="team-card" key={person.photo}>
+            <img src={person.photo} alt={t(person.name[0], person.name[1])} />
+            <figcaption>
+              <strong>{t(person.name[0], person.name[1])}</strong>
+              <span>{t(person.role[0], person.role[1])}</span>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </div>
+    </>
   )
 }

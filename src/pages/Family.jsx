@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+import PageBanner from '../components/PageBanner.jsx'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { LocaleLink, useLocale } from '../locale.jsx'
 
 const INITIAL = {
-  planName: '我家的共享計劃',
-  members: '媽媽, 爸爸, 阿樂',
+  planName: '',
+  members: '',
   water: '',
   medicine: '',
   ids: '',
@@ -12,64 +13,73 @@ const INITIAL = {
 }
 
 export default function Family() {
+  const { t } = useLocale()
   const [form, setForm] = useLocalStorage('noah-ark-family', INITIAL)
   const update = (patch) => setForm((prev) => ({ ...prev, ...patch }))
+  const blank = t('（待填）', '(not filled)')
+  const unassigned = t('尚未指派', 'Not assigned')
 
   return (
+    <>
+    <PageBanner
+      kicker={t('家庭團隊', 'Household team')}
+      title={t('住戶分工', 'Household tasks')}
+      photo="/photos/banner-family.jpg"
+      alt={t('兩位成年人一起分配住戶工作', 'Two adults dividing household tasks')}
+    >
+      <p className="studio-lede">{t('一份共享計劃、四項分工，以及下一次演練日期。', 'One shared plan, four tasks, and the date of the next practice.')}</p>
+    </PageBanner>
     <div className="container page-hero">
-      <p className="eyebrow">家庭團隊</p>
-      <h1>把準備工作分開來做</h1>
-      <p className="lede">此為簡化版 v1：一份共享計劃、四項分工，以及一個季節性演練提醒。資料只保存在本機瀏覽器，不會同步到其他裝置。</p>
-
       <form className="stack" style={{ maxWidth: '42rem' }} onSubmit={(e) => e.preventDefault()}>
         <div>
-          <label htmlFor="planName">共享計劃名稱</label>
-          <input id="planName" type="text" value={form.planName} onChange={(e) => update({ planName: e.target.value })} />
+          <label htmlFor="planName">{t('共享計劃名稱', 'Name of the shared plan')}</label>
+          <input id="planName" type="text" value={form.planName} onChange={(e) => update({ planName: e.target.value })} placeholder={t('我家的共享計劃', 'Our household plan')} />
         </div>
         <div>
-          <label htmlFor="members">參與成員（用逗號分隔）</label>
+          <label htmlFor="members">{t('參與成員（用逗號分隔）', 'People taking part (separate with commas)')}</label>
           <input id="members" type="text" value={form.members} onChange={(e) => update({ members: e.target.value })} />
         </div>
-        <h2>責任分工</h2>
+        <h2>{t('責任分工', 'Who does what')}</h2>
         <div className="assign-row">
-          <label htmlFor="water">食水與食物</label>
-          <input id="water" type="text" value={form.water} onChange={(e) => update({ water: e.target.value })} placeholder="負責人姓名" />
+          <label htmlFor="water">{t('食水與食物', 'Water and food')}</label>
+          <input id="water" type="text" value={form.water} onChange={(e) => update({ water: e.target.value })} placeholder={t('負責人姓名', 'Name')} />
         </div>
         <div className="assign-row">
-          <label htmlFor="medicine">藥物與急救</label>
-          <input id="medicine" type="text" value={form.medicine} onChange={(e) => update({ medicine: e.target.value })} placeholder="負責人姓名" />
+          <label htmlFor="medicine">{t('藥物與急救', 'Medicine and aid')}</label>
+          <input id="medicine" type="text" value={form.medicine} onChange={(e) => update({ medicine: e.target.value })} placeholder={t('負責人姓名', 'Name')} />
         </div>
         <div className="assign-row">
-          <label htmlFor="ids">證件副本</label>
-          <input id="ids" type="text" value={form.ids} onChange={(e) => update({ ids: e.target.value })} placeholder="負責人姓名" />
+          <label htmlFor="ids">{t('證件副本', 'Document copies')}</label>
+          <input id="ids" type="text" value={form.ids} onChange={(e) => update({ ids: e.target.value })} placeholder={t('負責人姓名', 'Name')} />
         </div>
         <div className="assign-row">
-          <label htmlFor="pets">寵物</label>
-          <input id="pets" type="text" value={form.pets} onChange={(e) => update({ pets: e.target.value })} placeholder="負責人姓名，或填「不適用」" />
+          <label htmlFor="pets">{t('寵物', 'Pet')}</label>
+          <input id="pets" type="text" value={form.pets} onChange={(e) => update({ pets: e.target.value })} placeholder={t('負責人姓名，或填「不適用」', 'Name, or “not applicable”')} />
         </div>
         <div>
-          <label htmlFor="nextDrill">下次演練日期</label>
+          <label htmlFor="nextDrill">{t('下次演練日期', 'Next practice date')}</label>
           <input id="nextDrill" type="date" value={form.nextDrill} onChange={(e) => update({ nextDrill: e.target.value })} />
-          <p className="hint">建議：風季前（約四月）、入秋，以及新年後各檢視一次物資與路線。</p>
+          <p className="hint">{t('建議：風季前（約四月）、入秋，以及新年後各檢視一次物資與路線。', 'Check supplies and the route before the wind season (around April), in autumn, and after the new year.')}</p>
         </div>
       </form>
 
       <article className="print-sheet" style={{ marginTop: '1.6rem' }}>
-        <h2>{form.planName || '共享計劃'}</h2>
-        <p>成員：{form.members || '（待填）'}</p>
+        <h2>{form.planName || t('共享計劃', 'Shared plan')}</h2>
+        <p>{t('成員：', 'People: ')}{form.members || blank}</p>
         <ul>
-          <li>食水與食物：{form.water || '尚未指派'}</li>
-          <li>藥物與急救：{form.medicine || '尚未指派'}</li>
-          <li>證件副本：{form.ids || '尚未指派'}</li>
-          <li>寵物：{form.pets || '尚未指派'}</li>
+          <li>{t('食水與食物：', 'Water and food: ')}{form.water || unassigned}</li>
+          <li>{t('藥物與急救：', 'Medicine and aid: ')}{form.medicine || unassigned}</li>
+          <li>{t('證件副本：', 'Document copies: ')}{form.ids || unassigned}</li>
+          <li>{t('寵物：', 'Pet: ')}{form.pets || unassigned}</li>
         </ul>
-        <p>下次演練：{form.nextDrill || '尚未訂日期'}</p>
-        <p className="disclaimer">本計劃僅供教育用途，請同時遵從當地政府與救援單位指示。本站不取代官方預警或現場指揮。</p>
+        <p>{t('下次演練：', 'Next practice: ')}{form.nextDrill || t('尚未訂日期', 'No date yet')}</p>
+        <p className="disclaimer">{t('本計劃僅供教育用途，請同時遵從當地政府與救援單位指示。本站不取代官方預警或現場指揮。', 'This plan is for education. Follow local government and rescue services. The site does not replace official warnings or incident command.')}</p>
         <div className="toolbar no-print">
-          <button type="button" className="btn btn-primary" onClick={() => window.print()}>列印分工表</button>
-          <Link className="btn btn-ghost" to="/plan">前往完整家庭計劃</Link>
+          <button type="button" className="btn btn-primary" onClick={() => window.print()}>{t('列印分工表', 'Print the task list')}</button>
+          <LocaleLink className="btn btn-ghost" to="/plan">{t('前往完整家庭計劃', 'Open the full family plan')}</LocaleLink>
         </div>
       </article>
     </div>
+    </>
   )
 }

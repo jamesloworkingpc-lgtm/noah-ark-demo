@@ -7,7 +7,6 @@ export function PreferencesProvider({ children }) {
   const [largeType, setLargeType] = useLocalStorage('noah-ark-large-type', false)
 
   useEffect(() => {
-    document.documentElement.lang = 'zh-Hant'
     document.documentElement.dataset.type = largeType ? 'large' : 'standard'
   }, [largeType])
 
