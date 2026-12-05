@@ -14,6 +14,134 @@ export function FlagHk({ className }) {
   )
 }
 
+function starPoints(cx, cy, r) {
+  const points = []
+  for (let i = 0; i < 5; i += 1) {
+    const outer = -Math.PI / 2 + (i * 2 * Math.PI) / 5
+    const inner = outer + Math.PI / 5
+    points.push(`${cx + r * Math.cos(outer)},${cy + r * Math.sin(outer)}`)
+    points.push(`${cx + r * 0.4 * Math.cos(inner)},${cy + r * 0.4 * Math.sin(inner)}`)
+  }
+  return points.join(' ')
+}
+
+export function LangFlag({ code, className }) {
+  const clip = `lang-flag-${code}-${useId().replace(/:/g, '')}`
+  return (
+    <svg className={className} viewBox="0 0 60 40" aria-hidden="true">
+      {code === 'cn' && (
+        <>
+          <rect width="60" height="40" fill="#DE2910" />
+          <polygon points={starPoints(12, 9, 4.2)} fill="#FFDE00" />
+          <polygon points={starPoints(20, 4.2, 1.5)} fill="#FFDE00" />
+          <polygon points={starPoints(23, 8, 1.5)} fill="#FFDE00" />
+          <polygon points={starPoints(23, 12.4, 1.5)} fill="#FFDE00" />
+          <polygon points={starPoints(20, 16, 1.5)} fill="#FFDE00" />
+        </>
+      )}
+      {code === 'us' && (
+        <>
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((row) => (
+            <rect key={row} y={row * (40 / 13)} width="60" height={40 / 13 + 0.2} fill={row % 2 ? '#fff' : '#BF0A30'} />
+          ))}
+          <rect width="26" height={40 * 7 / 13} fill="#002868" />
+          {[0, 1, 2, 3, 4].map((row) =>
+            [0, 1, 2, 3, 4, 5].slice(0, row % 2 ? 5 : 6).map((col) => (
+              <circle
+                key={`${row}-${col}`}
+                cx={2.4 + col * 4 + (row % 2 ? 2 : 0)}
+                cy={2.2 + row * 3.5}
+                r="0.7"
+                fill="#fff"
+              />
+            )),
+          )}
+        </>
+      )}
+      {code === 'in' && (
+        <>
+          <rect width="60" height="13.4" fill="#FF9933" />
+          <rect y="13.3" width="60" height="13.4" fill="#fff" />
+          <rect y="26.6" width="60" height="13.4" fill="#138808" />
+          <circle cx="30" cy="20" r="5" fill="none" stroke="#000080" strokeWidth="0.7" />
+          {[0, 45, 90, 135].map((deg) => (
+            <path key={deg} d="M30 15.2v9.6" stroke="#000080" strokeWidth="0.45" transform={`rotate(${deg} 30 20)`} />
+          ))}
+        </>
+      )}
+      {code === 'es' && (
+        <>
+          <rect width="60" height="40" fill="#AA151B" />
+          <rect y="10" width="60" height="20" fill="#F1BF00" />
+        </>
+      )}
+      {code === 'fr' && (
+        <>
+          <rect width="20" height="40" fill="#0055A4" />
+          <rect x="20" width="20" height="40" fill="#fff" />
+          <rect x="40" width="20" height="40" fill="#EF4135" />
+        </>
+      )}
+      {code === 'sa' && (
+        <>
+          <rect width="60" height="40" fill="#006C35" />
+          <path d="M10 27c12-6 28-6 40 0" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M48 25.2l4 1.8-4 1.2z" fill="#fff" />
+        </>
+      )}
+      {code === 'bd' && (
+        <>
+          <rect width="60" height="40" fill="#006A4E" />
+          <circle cx="26" cy="20" r="9" fill="#F42A41" />
+        </>
+      )}
+      {code === 'br' && (
+        <>
+          <rect width="60" height="40" fill="#009B3A" />
+          <polygon points="30,4 56,20 30,36 4,20" fill="#FFDF00" />
+          <circle cx="30" cy="20" r="8" fill="#002776" />
+        </>
+      )}
+      {code === 'ru' && (
+        <>
+          <rect width="60" height="13.4" fill="#fff" />
+          <rect y="13.3" width="60" height="13.4" fill="#0039A6" />
+          <rect y="26.6" width="60" height="13.4" fill="#D52B1E" />
+        </>
+      )}
+      {code === 'de' && (
+        <>
+          <rect width="60" height="13.4" fill="#000" />
+          <rect y="13.3" width="60" height="13.4" fill="#DD0000" />
+          <rect y="26.6" width="60" height="13.4" fill="#FFCE00" />
+        </>
+      )}
+      {code === 'jp' && (
+        <>
+          <rect width="60" height="40" fill="#fff" />
+          <circle cx="30" cy="20" r="10" fill="#BC002D" />
+        </>
+      )}
+      {code === 'kr' && (
+        <>
+          <rect width="60" height="40" fill="#fff" />
+          <defs>
+            <clipPath id={clip}>
+              <circle cx="30" cy="20" r="8" />
+            </clipPath>
+          </defs>
+          <g clipPath={`url(#${clip})`}>
+            <rect x="22" y="12" width="16" height="8" fill="#CD2E3A" />
+            <rect x="22" y="20" width="16" height="8" fill="#0047A0" />
+            <circle cx="34" cy="20" r="4" fill="#CD2E3A" />
+            <circle cx="26" cy="20" r="4" fill="#0047A0" />
+          </g>
+        </>
+      )}
+    </svg>
+  )
+}
+
 export function FlagUk({ className }) {
   const clip = `uk-flag-${useId().replace(/:/g, '')}`
   return (

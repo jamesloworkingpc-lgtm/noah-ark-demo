@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { localizePath } from '../i18n.js'
 import { LocaleLink, LocaleNavLink, useLocale } from '../locale.jsx'
-import { ArkLogo, FlagHk, FlagUk } from './Icons.jsx'
-import UiIcon from './UiIcon.jsx'
+import { ArkLogo, FlagHk, FlagUk, LangFlag } from './Icons.jsx'
+import UiIcon, { IconField } from './UiIcon.jsx'
 
 export default function Header({ kids }) {
   const { locale, barePath, t } = useLocale()
   const [open, setOpen] = useState(false)
   const [menu, setMenu] = useState(null)
+  const [langQuery, setLangQuery] = useState('')
   const headerRef = useRef(null)
+  const langSearchRef = useRef(null)
   const location = useLocation()
   const groups = [
     {
@@ -40,24 +42,85 @@ export default function Header({ kids }) {
       ],
     },
   ]
+  const languages = [
+    { id: 'zh-Hant', name: '繁體中文', lang: 'zh-Hant', zh: '繁體中文', en: 'Traditional Chinese', flag: 'hk', to: localizePath('zh-Hant', barePath) },
+    { id: 'en', name: 'English', lang: 'en', zh: '英文', en: 'English', flag: 'uk', to: localizePath('en', barePath) },
+    { id: 'zh-Hans', name: '简体中文', lang: 'zh-Hans', zh: '簡體中文', en: 'Simplified Chinese', flag: 'cn' },
+    { id: 'en-US', name: 'American English', lang: 'en', zh: '美式英語', en: 'American English', flag: 'us' },
+    { id: 'hi', name: 'हिन्दी', lang: 'hi', zh: '印地語', en: 'Hindi', flag: 'in' },
+    { id: 'es', name: 'Español', lang: 'es', zh: '西班牙語', en: 'Spanish', flag: 'es' },
+    { id: 'fr', name: 'Français', lang: 'fr', zh: '法語', en: 'French', flag: 'fr' },
+    { id: 'ar', name: 'العربية', lang: 'ar', dir: 'rtl', zh: '阿拉伯語', en: 'Arabic', flag: 'sa' },
+    { id: 'bn', name: 'বাংলা', lang: 'bn', zh: '孟加拉語', en: 'Bengali', flag: 'bd' },
+    { id: 'pt', name: 'Português', lang: 'pt', zh: '葡萄牙語', en: 'Portuguese', flag: 'br' },
+    { id: 'ru', name: 'Русский', lang: 'ru', zh: '俄語', en: 'Russian', flag: 'ru' },
+    { id: 'de', name: 'Deutsch', lang: 'de', zh: '德語', en: 'German', flag: 'de' },
+    { id: 'ja', name: '日本語', lang: 'ja', zh: '日語', en: 'Japanese', flag: 'jp' },
+    { id: 'ko', name: '한국어', lang: 'ko', zh: '韓語', en: 'Korean', flag: 'kr' },
+  ]
+  const langNeedle = langQuery.trim().toLowerCase()
+  const visibleLanguages = languages.filter((item) => (
+    !langNeedle
+    || item.name.toLowerCase().includes(langNeedle)
+    || item.zh.toLowerCase().includes(langNeedle)
+    || item.en.toLowerCase().includes(langNeedle)
+  ))
+  const languageFlag = (code) => {
+    if (code === 'hk') return <FlagHk className="lang-flag" />
+    if (code === 'uk') return <FlagUk className="lang-flag" />
+    return <LangFlag code={code} className="lang-flag" />
+  }
   const languageSwitch = (
-    <div className="lang-switch" role="group" aria-label={t('語言', 'Language')}>
-      <Link
-        to={localizePath('zh-Hant', barePath)}
-        aria-current={locale !== 'en' ? 'page' : undefined}
-        aria-label={t('繁體中文', 'Traditional Chinese')}
-        title={t('繁體中文', 'Traditional Chinese')}
+    <div className="lang-switch">
+      <button
+        type="button"
+        aria-expanded={menu === 'lang'}
+        aria-controls="lang-menu"
+        aria-label={t('語言', 'Language')}
+        onClick={() => setMenu(menu === 'lang' ? null : 'lang')}
       >
-        <FlagHk className="lang-flag" />
-      </Link>
-      <Link
-        to={localizePath('en', barePath)}
-        aria-current={locale === 'en' ? 'page' : undefined}
-        aria-label="English"
-        title="English"
-      >
-        <FlagUk className="lang-flag" />
-      </Link>
+        {locale === 'en' ? <FlagUk className="lang-flag" /> : <FlagHk className="lang-flag" />}
+        <span className="chevron"><UiIcon name="chevron-down" /></span>
+      </button>
+      {menu === 'lang' && (
+        <div className="lang-panel" id="lang-menu" role="group" aria-label={t('語言', 'Language')}>
+          <IconField icon="search">
+            <input
+              ref={langSearchRef}
+              type="search"
+              value={langQuery}
+              placeholder={t('搜尋語言', 'Search languages')}
+              aria-label={t('搜尋語言', 'Search languages')}
+              onChange={(event) => setLangQuery(event.target.value)}
+            />
+          </IconField>
+          {visibleLanguages.length > 0 ? (
+            <ul className="lang-list">
+              {visibleLanguages.map((item) => {
+                const label = <span lang={item.lang} dir={item.dir}>{item.name}</span>
+                const flag = languageFlag(item.flag)
+                if (!item.to) {
+                  return (
+                    <li key={item.id}>
+                      <span>{flag}{label}</span>
+                    </li>
+                  )
+                }
+                const current = item.id === 'en' ? locale === 'en' : locale !== 'en'
+                return (
+                  <li key={item.id}>
+                    <Link to={item.to} aria-current={current ? 'page' : undefined} onClick={() => setMenu(null)}>
+                      {flag}{label}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          ) : (
+            <p className="lang-empty">{t('沒有相符的語言', 'No matching language')}</p>
+          )}
+        </div>
+      )}
     </div>
   )
   const [menuPath, setMenuPath] = useState(location.pathname)
@@ -66,6 +129,11 @@ export default function Header({ kids }) {
     setOpen(false)
     setMenu(null)
   }
+
+  useEffect(() => {
+    if (menu === 'lang') langSearchRef.current?.focus()
+    else setLangQuery('')
+  }, [menu])
 
   useEffect(() => {
     const onPointer = (event) => {
