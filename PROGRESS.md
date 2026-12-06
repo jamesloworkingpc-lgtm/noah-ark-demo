@@ -1,6 +1,6 @@
 # 進度
 
-對照 [PLANNING.md](PLANNING.md)。狀態日期：2026-12-04。
+對照 [PLANNING.md](PLANNING.md)。狀態日期：2026-12-06。
 
 ## 已完成
 
@@ -9,14 +9,15 @@
 - 既有頁面：首頁、短課、家庭計劃、逃生包、家庭團隊、機構合作、資源、兒童版、關懷頁。
 - 公開頁有繁體中文與英文。英文網址加 `/en`。頁首語言是香港區旗（繁體中文）與英國國旗（English），滑鼠移上去仍顯示語言名稱。
 - `/courses` 有兩門課程：野外求生體驗、社區防災工坊。報名寫入瀏覽器。
-- 公開頁改用 [UI-STYLE.md](UI-STYLE.md)：冷灰底、白卡片、紫色描邊按鈕。
+- 公開頁已套用黑底規格：頁面底 `#0d0d0d`、主要文字 `#ffffff`、次要文字 `#d6d6d6`。米色 `#d49653` 只做實心按鈕，字是 `#1a1a1a`，圓角 10px。次要按鈕是白底黑字。中文標題用 Noto Serif TC、字重 600。內文用 Noto Sans TC、約 16px、字重 400。
+- [UI-STYLE.md](UI-STYLE.md) 以 [amritpalace.com](https://amritpalace.com/) 的現場層級為準。不是合作。公開頁已套用。
 - 專案規則：`.cursor/rules/product.mdc`、`.cursor/rules/ui-style.mdc`。
 - Skills：`.agents/skills/frontend-design`、`.agents/skills/web-design-guidelines`。
 - [PLANNING.md](PLANNING.md)、本檔與 [README.md](README.md) 已改成招生用語：課程、學費、開課日期。不再要求頁面寫假日期或示範售價。
 - 頁首收成「學習」「準備」「關於」三個下拉，語言在右上角。大字版、兒童版和家庭計劃按鈕已從頁首拿掉。
 - 公開頁改為專業說法。關於頁有導師照片。首頁有導師與學員短評。
-- 首頁開場是深色圓角框：左邊白卡片介紹組織，按鈕去認識我們與機構合作；右邊是課室照片。卡片與照片左右和中間留同一段空隙，不相疊。其下是兩門工作坊和四門一日課程，每張只寫標題。最新消息在 `src/data/news.json`。課程對象接在後面。個人查詢在 `/contact`。首頁不再用滑塊。
-- `/learn`、`/plan`、`/bag`、`/family`、`/resources`、`/about`、`/organizations`、`/contact` 頁首各有一張圓角照片，文字在照片下方。
+- 首頁開場是一張滿版課室照片，標題和句子用白色壓在照片上。主要按鈕是米色實心，前往認識我們。其下是兩門工作坊和四門一日課程，每張只寫標題。最新消息在 `src/data/news.json`。課程對象接在後面。個人查詢在 `/contact`。首頁不再用滑塊。
+- `/learn`、`/plan`、`/bag`、`/family`、`/resources`、`/about`、`/organizations`、`/contact` 頁首各有一張滿版照片，標題在照片下面的黑底上。
 - `/learn` 是四門一日課程，各有日期、學費和報名。`/courses` 是兩門工作坊。
 - 按鈕、下拉、勾選和選單用同一套線條圖示，畫在 `src/components/UiIcon.jsx`。選單是三橫線，打開後變成交叉。認識我們是人群，機構合作是握手。下一步、列印、送出、報名各有自己的圖示。
 - 逃生包的國家或地區、家庭計劃的居住地區不列出台灣。瀏覽器裡若還存著台灣，會改回香港。課程裡的緊急電話例子只寫香港、澳門 999。

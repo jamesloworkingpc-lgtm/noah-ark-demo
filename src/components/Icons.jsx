@@ -165,11 +165,11 @@ export function FlagUk({ className }) {
 export function ArkLogo({ className }) {
   return (
     <svg className={className} viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="14" fill="#0C3D45" />
-      <path d="M8 44c6-6 12-2 16-6s8-8 16-6 10 6 16 4" fill="none" stroke="#E4F3F4" strokeWidth="3" strokeLinecap="round" />
-      <path d="M18 38l7-16h14l7 16" fill="none" stroke="#F6F0E6" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M25 22v-6h6v6" fill="none" stroke="#F6F0E6" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M6 50h52" stroke="#2B9AA6" strokeWidth="3" strokeLinecap="round" />
+      <rect width="64" height="64" rx="14" fill="#1a1a1a" />
+      <path d="M8 44c6-6 12-2 16-6s8-8 16-6 10 6 16 4" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" />
+      <path d="M18 38l7-16h14l7 16" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M25 22v-6h6v6" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M6 50h52" stroke="#d6d6d6" strokeWidth="3" strokeLinecap="round" />
     </svg>
   )
 }
